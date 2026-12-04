@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#f7ede3"/>
+  <g fill="none" stroke="#c2603a" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M240 300h320c0 110-72 170-160 170S240 410 240 300Z"/>
+    <path d="M200 300h40M560 300h40"/>
+    <path d="M310 250c-12-28 12-48 0-78M400 250c-12-28 12-48 0-78M490 250c-12-28 12-48 0-78"/>
+  </g>
+  <text x="400" y="520" font-family="system-ui, sans-serif" font-size="26" fill="#aa6f48" text-anchor="middle">网友推荐 · 暂无图片</text>
+</svg>

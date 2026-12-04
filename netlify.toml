@@ -1,0 +1,4 @@
+[build]
+  publish = "."
+  # 网站默认首页必须叫 index.html；构建时由源码 3.0.html 生成
+  command = "cp 3.0.html index.html"

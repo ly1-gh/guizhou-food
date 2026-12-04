@@ -1,0 +1,2293 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+    <title>黔味人间 · 贵州美食文化图鉴 | 点击地图直达美食介绍</title>
+
+    <!-- 字体使用系统字体，避免国内加载 Google Fonts 失败 -->
+
+    <link rel="stylesheet" href="https://cdn.bootcdn.net/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+
+        * {
+
+            margin: 0;
+
+            padding: 0;
+
+            box-sizing: border-box;
+
+            scroll-behavior: smooth;
+
+        }
+
+        body {
+
+            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+            background: #fefaf5;
+
+            color: #2c2418;
+
+            line-height: 1.4;
+
+        }
+
+        body::before {
+
+            content: "";
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background-image: radial-gradient(#e7dacf 1px, transparent 1px);
+
+            background-size: 28px 28px;
+
+            opacity: 0.3;
+
+            pointer-events: none;
+
+            z-index: 0;
+
+        }
+
+        /* 顶部导航栏 */
+
+        .navbar {
+
+            position: fixed;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            background: rgba(255, 255, 255, 0.94);
+
+            backdrop-filter: blur(10px);
+
+            box-shadow: 0 2px 12px rgba(180, 120, 70, 0.12);
+
+            z-index: 999;
+
+            padding: 0 2rem;
+
+        }
+
+        .nav-inner {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            height: 60px;
+
+        }
+
+        .nav-logo {
+
+            font-size: 1.4rem;
+
+            font-weight: 700;
+
+            color: #b5562a;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+        }
+
+        .nav-logo i {
+
+            color: #e6843a;
+
+        }
+
+        .nav-menu {
+
+            display: flex;
+
+            gap: 2rem;
+
+        }
+
+        .nav-menu a {
+
+            text-decoration: none;
+
+            color: #5c4033;
+
+            font-weight: 500;
+
+            transition: 0.3s;
+
+            padding: 8px 0;
+
+            position: relative;
+
+            cursor: pointer;
+
+        }
+
+        .nav-menu a::after {
+
+            content: '';
+
+            position: absolute;
+
+            bottom: 0;
+
+            left: 0;
+
+            width: 0;
+
+            height: 2px;
+
+            background: #e6843a;
+
+            transition: 0.3s;
+
+        }
+
+        .nav-menu a:hover::after {
+
+            width: 100%;
+
+        }
+
+        .nav-menu a:hover {
+
+            color: #d97a3c;
+
+        }
+
+        /* 视频首页区域 */
+
+        .video-banner {
+
+            margin-top: 60px;
+
+            width: 100%;
+
+            height: calc(100vh - 60px);
+
+            position: relative;
+
+            overflow: hidden;
+
+            background: #1e1a15;
+
+        }
+
+        .video-banner video {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: cover;
+
+            opacity: 0.88;
+
+        }
+
+        .video-mask {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0,0,0,0.4);
+
+            display: flex;
+
+            flex-direction: column;
+
+            justify-content: center;
+
+            align-items: center;
+
+            color: #fff;
+
+            text-align: center;
+
+            padding: 2rem;
+
+        }
+
+        .video-mask h1 {
+
+            font-size: 3.6rem;
+
+            margin-bottom: 1rem;
+
+            text-shadow: 0 4px 18px rgba(0,0,0,0.5);
+
+        }
+
+        .video-mask p {
+
+            font-size: 1.25rem;
+
+            max-width: 700px;
+
+            line-height: 1.8;
+
+            margin-bottom: 2rem;
+
+        }
+
+        .scroll-btn {
+
+            padding: 12px 36px;
+
+            background: #ff9b54;
+
+            color: #fff;
+
+            border-radius: 50px;
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: 0.3s;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            border: none;
+
+            cursor: pointer;
+
+            font-size: 1rem;
+
+        }
+
+        .scroll-btn:hover {
+
+            background: #e6843a;
+
+            transform: translateY(-3px);
+
+            box-shadow: 0 8px 18px rgba(0,0,0,0.2);
+
+        }
+
+        /* 主容器 */
+
+        .container {
+
+            max-width: 1400px;
+
+            margin: 0 auto;
+
+            padding: 4rem 2rem 3rem;
+
+            position: relative;
+
+            z-index: 2;
+
+        }
+
+        .hero {
+
+            text-align: center;
+
+            margin-bottom: 2rem;
+
+            border-bottom: 2px solid #ffc49b;
+
+            padding-bottom: 2rem;
+
+        }
+
+        .hero h1 {
+
+            font-size: 2.8rem;
+
+            font-weight: 700;
+
+            background: linear-gradient(135deg, #b64926, #d97a3c, #f6b26b);
+
+            background-clip: text;
+
+            -webkit-background-clip: text;
+
+            color: transparent;
+
+            letter-spacing: -0.01em;
+
+            margin-bottom: 0.5rem;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+        .subhead {
+
+            font-size: 1.2rem;
+
+            color: #7a5a4a;
+
+            max-width: 680px;
+
+            margin: 0.8rem auto 0;
+
+            font-weight: 400;
+
+            background: #fff1e6;
+
+            display: inline-block;
+
+            padding: 0.4rem 1.2rem;
+
+            border-radius: 60px;
+
+        }
+
+        /* 地图区域 */
+
+        .map-wrap {
+
+            background: #fff9f2;
+
+            border-radius: 2rem;
+
+            padding: 2rem;
+
+            margin-bottom: 2.5rem;
+
+            box-shadow: 0 12px 24px rgba(0,0,0,0.04);
+
+            border: 1px solid #ffe0c6;
+
+            text-align: center;
+
+        }
+
+        .map-wrap svg {
+
+            width: 85%;
+
+            max-height: 520px;
+
+            cursor: pointer;
+
+        }
+
+        .region {
+
+            stroke: #fff;
+
+            stroke-width: 1.8;
+
+            cursor: pointer;
+
+            transition: all 0.2s ease;
+
+        }
+
+        .region:hover {
+
+            opacity: 0.75;
+
+            stroke: #ff7846;
+
+            stroke-width: 3.5;
+
+            filter: drop-shadow(0 0 6px rgba(255,120,70,0.4));
+
+        }
+
+        .region.active-region {
+
+            stroke: #ff4500;
+
+            stroke-width: 4;
+
+            filter: drop-shadow(0 0 8px rgba(255,69,0,0.6));
+
+        }
+
+        .map-tip {
+
+            margin-top: 16px;
+
+            color: #a7592b;
+
+            font-size: 0.9rem;
+
+            background: #fbf0e5;
+
+            display: inline-block;
+
+            padding: 0.3rem 1rem;
+
+            border-radius: 40px;
+
+        }
+
+        .map-tip i {
+
+            margin-right: 6px;
+
+        }
+
+        /* 美食区域 */
+
+        .food-intro-area {
+
+            background: #ffffff;
+
+            border-radius: 2rem;
+
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+
+            border: 1px solid #ffe6d5;
+
+            overflow: hidden;
+
+            transition: all 0.3s ease;
+
+            margin-top: 1rem;
+
+        }
+
+        .food-intro-header {
+
+            background: linear-gradient(135deg, #fff3e8, #ffe8dc);
+
+            padding: 1.5rem 2rem;
+
+            border-bottom: 3px solid #f7b87a;
+
+        }
+
+        .food-intro-header h3 {
+
+            font-size: 2rem;
+
+            color: #b5562a;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+        }
+
+        .food-intro-header h3 i {
+
+            font-size: 1.8rem;
+
+            color: #e6843a;
+
+        }
+
+        .food-intro-content {
+
+            padding: 2rem;
+
+        }
+
+        .dish-detail-item {
+
+            display: flex;
+
+            gap: 1.5rem;
+
+            margin-bottom: 2rem;
+
+            padding-bottom: 1.5rem;
+
+            border-bottom: 1px dashed #f0dfd0;
+
+            align-items: flex-start;
+
+        }
+
+        .dish-detail-item:last-child {
+
+            border-bottom: none;
+
+            margin-bottom: 0;
+
+            padding-bottom: 0;
+
+        }
+
+        /* 图片样式 */
+
+        .dish-detail-img {
+
+            width: 220px;
+
+            height: 160px;
+
+            object-fit: cover;
+
+            border-radius: 8px;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+
+        }
+
+        .dish-detail-icon {
+
+            font-size: 2.2rem;
+
+            color: #f09d5c;
+
+            min-width: 60px;
+
+            text-align: center;
+
+        }
+
+        .dish-detail-info h4 {
+
+            font-size: 1.3rem;
+
+            font-weight: 700;
+
+            color: #3a2a1f;
+
+            margin-bottom: 6px;
+
+        }
+
+        .dish-detail-info h4 span {
+
+            background: #fee6d9;
+
+            border-radius: 20px;
+
+            padding: 0.2rem 0.8rem;
+
+            font-size: 0.7rem;
+
+            font-weight: 600;
+
+            color: #bc6f3c;
+
+            margin-left: 10px;
+
+        }
+
+        .dish-detail-info p {
+
+            color: #7a5a4a;
+
+            line-height: 1.6;
+
+            margin-top: 6px;
+
+        }
+
+        .food-intro-footer {
+
+            background: #fef3ea;
+
+            padding: 1rem 2rem;
+
+            border-top: 1px solid #ffe1ca;
+
+            color: #aa6f48;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            font-size: 0.9rem;
+
+        }
+
+        .default-message {
+
+            text-align: center;
+
+            padding: 3rem;
+
+            color: #bc8a6a;
+
+        }
+
+        .default-message i {
+
+            font-size: 3rem;
+
+            margin-bottom: 1rem;
+
+            opacity: 0.6;
+
+        }
+
+        .default-message p {
+
+            font-size: 1.1rem;
+
+        }
+
+        .footer {
+
+            margin-top: 3rem;
+
+            padding-top: 1.5rem;
+
+            text-align: center;
+
+            border-top: 1px solid #f0dbc9;
+
+            font-size: 0.8rem;
+
+            color: #b48b6b;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            flex-wrap: wrap;
+
+            gap: 1rem;
+
+        }
+
+        .ai-badge {
+
+            background: #f1e5db;
+
+            border-radius: 30px;
+
+            padding: 0.2rem 1rem;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            font-weight: 500;
+
+        }
+
+        /* ========== 【新增】联系我们板块样式 ========== */
+        .contact-section {
+            background: #ffffff;
+            border-radius: 2rem;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            border: 1px solid #ffe6d5;
+            overflow: hidden;
+            margin-top: 3rem;
+        }
+        .contact-header {
+            background: linear-gradient(135deg, #fff3e8, #ffe8dc);
+            padding: 1.5rem 2rem;
+            border-bottom: 3px solid #f7b87a;
+        }
+        .contact-header h3 {
+            font-size: 2rem;
+            color: #b5562a;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .contact-header h3 i {
+            font-size: 1.8rem;
+            color: #e6843a;
+        }
+        .contact-content {
+            padding: 2.5rem 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+        .contact-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.8rem;
+        }
+        .contact-info-item i {
+            font-size: 1.5rem;
+            color: #e6843a;
+            min-width: 30px;
+            margin-top: 2px;
+        }
+        .contact-info-item h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #3a2a1f;
+            margin-bottom: 4px;
+        }
+        .contact-info-item p {
+            color: #7a5a4a;
+            line-height: 1.6;
+        }
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            padding: 12px 16px;
+            border: 1px solid #e8d5c5;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #fefaf5;
+            transition: 0.3s;
+        }
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #e6843a;
+            box-shadow: 0 0 0 3px rgba(230, 132, 58, 0.15);
+        }
+        .contact-form textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .contact-form button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #ff9b54, #e6843a);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            align-self: flex-start;
+        }
+        .contact-form button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 18px rgba(230, 132, 58, 0.3);
+        }
+
+        @media (max-width: 768px) {
+
+            .video-mask h1 { font-size: 2rem; }
+
+            .container { padding: 2rem 1.2rem; }
+
+            .map-wrap svg { width: 100%; }
+
+            .food-intro-header h3 { font-size: 1.5rem; }
+
+            .dish-detail-item { flex-direction: column; gap: 0.8rem; }
+
+            .dish-detail-img {
+
+                width: 100%;
+
+                height: 180px;
+
+            }
+
+            .dish-detail-icon { text-align: left; }
+
+            .nav-menu { gap: 1rem; }
+            /* 联系我们移动端适配 */
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+        }
+
+        /* ========== 视觉升级：暖白 · 陶土 · 橄榄绿 ========== */
+        :root {
+            --ink: #2f241d;
+            --muted: #7a6a5c;
+            --cream: #fbf8f2;
+            --card: #ffffff;
+            --line: #eadfd2;
+            --accent: #c2603a;
+            --accent-dark: #a94b2a;
+            --olive: #6f8f6a;
+            --soft: #f7ede3;
+            --shadow: 0 12px 30px rgba(74, 50, 34, 0.08);
+        }
+
+        body {
+            background: var(--cream);
+            color: var(--ink);
+            font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', system-ui, sans-serif;
+        }
+
+        body::before {
+            background-image: radial-gradient(#e9dccd 1px, transparent 1px);
+            opacity: 0.22;
+        }
+
+        /* 导航 */
+        .navbar {
+            background: rgba(251, 248, 242, 0.9);
+            border-bottom: 1px solid var(--line);
+            box-shadow: none;
+            height: 64px;
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            height: 64px;
+        }
+
+        .nav-logo {
+            color: var(--ink);
+            font-size: 1.25rem;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-logo i {
+            color: #fff;
+            background: var(--accent);
+            width: 32px;
+            height: 32px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu {
+            gap: 6px;
+        }
+
+        .nav-menu a {
+            color: var(--muted);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+        }
+
+        .nav-menu a::after {
+            display: none;
+        }
+
+        .nav-menu a:hover {
+            background: var(--soft);
+            color: var(--accent-dark);
+        }
+
+        /* 首页视频 */
+        .video-banner {
+            margin-top: 64px;
+            height: calc(100vh - 64px);
+            background: #241c15;
+        }
+
+        .video-banner video {
+            opacity: 0.9;
+        }
+
+        .video-mask {
+            background: linear-gradient(180deg, rgba(24, 18, 13, 0.35) 0%, rgba(24, 18, 13, 0.55) 55%, var(--cream) 100%);
+            padding-bottom: 8vh;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-size: 0.78rem;
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            padding: 6px 14px;
+            border-radius: 999px;
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+        }
+
+        .video-mask h1 {
+            font-size: clamp(2rem, 5vw, 3.4rem);
+            line-height: 1.25;
+            letter-spacing: 0.02em;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 0 6px 24px rgba(0, 0, 0, 0.35);
+        }
+
+        .video-mask p {
+            font-size: 1.05rem;
+            max-width: 660px;
+            line-height: 1.9;
+            opacity: 0.92;
+            margin-bottom: 2rem;
+        }
+
+        .scroll-btn {
+            background: var(--accent);
+            padding: 13px 30px;
+            border-radius: 999px;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            box-shadow: 0 10px 24px rgba(194, 96, 58, 0.35);
+        }
+
+        .scroll-btn:hover {
+            background: var(--accent-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 14px 28px rgba(194, 96, 58, 0.4);
+        }
+
+        /* 地图标题 */
+        .hero {
+            border-bottom: 1px solid var(--line);
+            padding-bottom: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            background: none;
+            -webkit-text-fill-color: var(--ink);
+            color: var(--ink);
+            font-size: clamp(1.7rem, 3vw, 2.3rem);
+            letter-spacing: 0.01em;
+        }
+
+        .hero h1 i {
+            color: var(--accent);
+            font-size: 0.8em;
+        }
+
+        .subhead {
+            background: var(--soft);
+            color: var(--accent-dark);
+            font-size: 0.95rem;
+            padding: 0.45rem 1.1rem;
+        }
+
+        .hero > p {
+            color: var(--muted) !important;
+        }
+
+        /* 地图卡片 */
+        .map-wrap {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+            padding: 2rem 1.5rem;
+        }
+
+        .map-caption {
+            font-size: 0.8rem;
+            letter-spacing: 0.24em;
+            color: var(--muted);
+            margin-bottom: 6px;
+        }
+
+        .map-wrap svg {
+            width: 88%;
+            max-height: 560px;
+        }
+
+        .map-wrap svg text {
+            fill: #4a3527 !important;
+            font-family: inherit;
+            paint-order: stroke;
+            stroke: rgba(255, 255, 255, 0.88);
+            stroke-width: 2px;
+        }
+
+        .region {
+            stroke: #fff;
+            stroke-width: 2;
+            transition: fill 0.2s, stroke 0.2s, filter 0.2s;
+        }
+
+        .region:hover {
+            opacity: 1;
+            stroke: var(--accent);
+            stroke-width: 3;
+            filter: drop-shadow(0 4px 10px rgba(194, 96, 58, 0.25));
+        }
+
+        .region.active-region {
+            stroke: var(--accent-dark);
+            stroke-width: 3.5;
+            filter: drop-shadow(0 6px 14px rgba(194, 96, 58, 0.3));
+        }
+
+        #guiyang { fill: #ecd3b8; }
+        #zunyi { fill: #dfc2a0; }
+        #tongren { fill: #b9c7ad; }
+        #bijie { fill: #e6d6bc; }
+        #liupanshui { fill: #aebfa9; }
+        #anshun { fill: #e8cbb0; }
+        #qiandongnan { fill: #a7b99f; }
+        #qiannan { fill: #d3c1a5; }
+        #qianxinan { fill: #c2cfa8; }
+
+        .map-tip {
+            background: var(--soft);
+            color: var(--accent-dark);
+            font-size: 0.88rem;
+            padding: 0.4rem 1.1rem;
+            border-radius: 999px;
+        }
+
+        /* 美食卡片 */
+        .food-intro-area,
+        .contact-section {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 24px;
+            box-shadow: var(--shadow);
+        }
+
+        .food-intro-header,
+        .contact-header {
+            background: #fff;
+            border-bottom: 1px solid var(--line);
+            padding: 1.4rem 1.8rem;
+        }
+
+        .food-intro-header h3,
+        .contact-header h3 {
+            color: var(--ink);
+            font-size: 1.5rem;
+        }
+
+        .food-intro-header h3 i,
+        .contact-header h3 i {
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+
+        .food-intro-content {
+            padding: 1.8rem;
+        }
+
+        .food-intro-content > .food-intro-header {
+            background: transparent;
+            border-bottom: 1px solid var(--line);
+            padding: 0 0 12px;
+            margin-bottom: 18px;
+        }
+
+        .food-intro-content > .food-intro-header h3 {
+            font-size: 1.2rem;
+        }
+
+        .food-intro-content > .food-intro-header h3 i {
+            font-size: 1.05rem;
+        }
+
+        .food-intro-content .food-intro-content {
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .dish-detail-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            margin: 0;
+            padding: 0;
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #fff;
+            align-items: stretch;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .dish-detail-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 24px rgba(74, 50, 34, 0.1);
+        }
+
+        .dish-detail-img {
+            width: 100%;
+            height: 170px;
+            border-radius: 0;
+            box-shadow: none;
+            object-fit: cover;
+        }
+
+        .dish-detail-icon {
+            display: none;
+        }
+
+        .dish-detail-info {
+            padding: 14px 16px 18px;
+        }
+
+        .dish-detail-info h4 {
+            font-size: 1.1rem;
+            color: var(--ink);
+        }
+
+        .dish-detail-info h4 span {
+            background: var(--soft);
+            color: var(--accent-dark);
+        }
+
+        .dish-detail-info p {
+            color: var(--muted);
+            font-size: 0.92rem;
+            line-height: 1.75;
+            margin-top: 8px;
+        }
+
+        .food-intro-footer {
+            background: var(--soft);
+            border-top: 1px solid var(--line);
+            color: var(--accent-dark);
+        }
+
+        .default-message {
+            color: var(--muted);
+        }
+
+        .default-message i {
+            color: var(--accent);
+            opacity: 0.4;
+        }
+
+        /* 联系我们 */
+        .contact-content {
+            padding: 2rem 1.8rem;
+            gap: 2.5rem;
+        }
+
+        .contact-info-item i {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            border-radius: 12px;
+            background: var(--soft);
+            color: var(--accent);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.05rem;
+            margin-top: 0;
+        }
+
+        .contact-info-item h4 {
+            font-size: 1rem;
+            color: var(--ink);
+        }
+
+        .contact-info-item p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            border: 1px solid var(--line);
+            background: #fff;
+            border-radius: 12px;
+            padding: 12px 14px;
+            font-size: 0.92rem;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(194, 96, 58, 0.12);
+        }
+
+        .contact-form button {
+            background: var(--accent);
+            border-radius: 12px;
+            padding: 12px 22px;
+            align-self: flex-end;
+            box-shadow: 0 8px 18px rgba(194, 96, 58, 0.2);
+        }
+
+        .contact-form button:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(194, 96, 58, 0.28);
+        }
+
+        /* 页脚 */
+        .footer {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            margin-top: 3rem;
+        }
+
+        .ai-badge {
+            background: var(--soft);
+            color: var(--accent-dark);
+            border-radius: 999px;
+            padding: 0.35rem 1rem;
+        }
+
+        /* 入场动画与锚点 */
+        #homeSection,
+        #mapSection,
+        #foodIntroArea,
+        #contactSection {
+            scroll-margin-top: 84px;
+        }
+
+        /* 视频声音开关 */
+        .sound-toggle {
+            position: absolute;
+            left: 24px;
+            bottom: 24px;
+            z-index: 5;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            background: rgba(20, 16, 12, 0.45);
+            color: #fff;
+            font-size: 13px;
+            cursor: pointer;
+            backdrop-filter: blur(6px);
+            transition: background 0.2s;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(20, 16, 12, 0.65);
+        }
+
+        @media (max-width: 768px) {
+            .sound-toggle {
+                left: 16px;
+                bottom: 16px;
+            }
+        }
+
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(18px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .video-mask > * {
+            animation: rise 0.8s ease both;
+        }
+
+        .video-mask > *:nth-child(2) { animation-delay: 0.08s; }
+        .video-mask > *:nth-child(3) { animation-delay: 0.16s; }
+        .video-mask > *:nth-child(4) { animation-delay: 0.24s; }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .food-intro-content .food-intro-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+            }
+
+            .video-mask h1 {
+                font-size: 2rem;
+            }
+
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+
+            .map-wrap {
+                padding: 1.2rem 0.8rem;
+                border-radius: 18px;
+            }
+
+            .map-wrap svg {
+                width: 100%;
+                max-height: none;
+            }
+
+            .map-wrap svg text {
+                font-size: 28px !important;
+            }
+
+            .contact-content {
+                padding: 1.5rem;
+            }
+
+            .dish-detail-img {
+                height: 180px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .video-mask h1 {
+                font-size: 1.6rem;
+            }
+
+            .video-mask p {
+                font-size: 0.95rem;
+            }
+
+            .nav-logo span {
+                font-size: 0.95rem;
+            }
+
+            .nav-menu a {
+                padding: 6px 8px;
+                font-size: 0.85rem;
+            }
+        }
+
+        /* ===== 发布推荐：浮动按钮 + 弹窗（不改变现有排版） ===== */
+        .publish-fab {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            z-index: 1000;
+            border: none;
+            border-radius: 999px;
+            background: var(--accent);
+            color: #fff;
+            padding: 12px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 10px 24px rgba(194, 96, 58, 0.35);
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .publish-fab:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+        }
+
+        .publish-modal {
+            position: fixed;
+            inset: 0;
+            z-index: 1200;
+            background: rgba(30, 22, 16, 0.55);
+            backdrop-filter: blur(3px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .publish-modal.open {
+            display: flex;
+        }
+
+        .publish-dialog {
+            width: 100%;
+            max-width: 460px;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow: 0 24px 60px rgba(30, 22, 16, 0.3);
+        }
+
+        .publish-dialog-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .publish-dialog-head h3 {
+            font-size: 1.15rem;
+            color: var(--ink);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .publish-dialog-head h3 i {
+            color: var(--accent);
+        }
+
+        .publish-close {
+            border: none;
+            background: transparent;
+            font-size: 1.5rem;
+            line-height: 1;
+            color: var(--muted);
+            cursor: pointer;
+        }
+
+        .publish-dialog form {
+            padding: 18px 20px 20px;
+        }
+
+        .publish-field {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+
+        .publish-field > span {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        .publish-field input,
+        .publish-field select,
+        .publish-field textarea {
+            border: 1px solid var(--line);
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.92rem;
+            font-family: inherit;
+            background: #fff;
+            color: var(--ink);
+            outline: none;
+        }
+
+        .publish-field input:focus,
+        .publish-field select:focus,
+        .publish-field textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(194, 96, 58, 0.12);
+        }
+
+        .publish-preview {
+            display: block;
+            width: 100%;
+            max-height: 180px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+
+        .publish-preview[hidden] {
+            display: none;
+        }
+
+        .dish-delete {
+            margin-top: 8px;
+            border: none;
+            background: transparent;
+            color: #b48b6b;
+            font-size: 12px;
+            padding: 0;
+            cursor: pointer;
+        }
+
+        .dish-delete:hover {
+            color: var(--accent-dark);
+            text-decoration: underline;
+        }
+
+        .publish-error {
+            color: var(--price);
+            font-size: 0.85rem;
+            margin: 0 0 10px;
+            min-height: 1.2em;
+        }
+
+        .publish-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .publish-actions button {
+            border-radius: 10px;
+            padding: 10px 18px;
+            font-size: 0.92rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .publish-cancel {
+            background: #fff;
+            border: 1px solid var(--line);
+            color: var(--muted);
+        }
+
+        .publish-submit {
+            background: var(--accent);
+            border: none;
+            color: #fff;
+        }
+
+        .publish-submit:hover {
+            background: var(--accent-dark);
+        }
+
+        .publish-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 768px) {
+            .publish-fab {
+                right: 16px;
+                bottom: 16px;
+                padding: 10px 16px;
+                font-size: 13px;
+            }
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="nav-inner">
+
+            <div class="nav-logo">
+
+                <i class="fas fa-utensils"></i>
+
+                <span>黔味人间</span>
+
+            </div>
+
+            <div class="nav-menu">
+
+                <a id="navHome">首页视频</a>
+
+                <a id="navMap">贵州地图</a>
+                <!-- 【新增】联系我们导航选项 -->
+                <a id="navContact">联系我们</a>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+    <section class="video-banner" id="homeSection">
+
+        <video autoplay muted loop playsinline>
+
+            <source src="sp.mp4" type="video/mp4">
+
+        </video>
+
+        <button class="sound-toggle" id="soundToggle" type="button" aria-label="开启声音">
+
+            <i class="fas fa-volume-mute"></i> 开启声音
+
+        </button>
+
+        <div class="video-mask">
+
+            <span class="hero-eyebrow">GUIZHOU · 山地美食图鉴</span>
+
+            <h1>寻味多彩贵州 · 品遍九地黔味</h1>
+
+            <p>从遵义羊肉粉到兴义糯米饭，从苗家酸汤鱼到水城烙锅，一山一味，百菜百香，沉浸式解锁贵州全域特色美食文化</p>
+
+            <button class="scroll-btn" id="exploreBtn">开始探索 <i class="fas fa-arrow-down"></i></button>
+
+        </div>
+
+    </section>
+
+    <div class="container" id="mainContent">
+
+        <div class="hero" id="mapSection">
+
+            <h1>
+
+                <i class="fas fa-map"></i>
+
+                行政区划美食地图
+
+                <i class="fas fa-mountain"></i>
+
+            </h1>
+
+            <div class="subhead">
+
+                <i class="fas fa-map-marker-alt"></i> 山地公园省 · 酸辣鲜香 · 九州市井风味
+
+            </div>
+
+            <p style="margin-top: 12px; font-size: 0.9rem; color: #b17b58;">✨ 点击地图任意地州市区域 → 高亮并自动跳转到该地区美食详细介绍 ✨</p>
+
+        </div>
+
+        <div class="map-wrap">
+
+            <div class="map-caption">贵州省 · 九个市州</div>
+
+            <svg viewBox="0 0 1200 960" xmlns="http://www.w3.org/2000/svg">
+<path class="region" id="guiyang" data-city="guiyang" fill-rule="evenodd" d="M518.5 530.4L518.7 532.0L521.6 533.8L522.8 536.8L525.1 539.0L526.4 541.9L529.2 544.0L529.4 546.5L528.1 547.1L529.2 548.8L528.6 550.3L531.6 552.7L533.7 553.4L536.9 553.4L538.9 552.2L544.6 550.1L547.7 552.7L551.3 553.8L553.0 556.9L552.0 561.8L552.6 563.0L556.5 563.3L557.6 565.9L556.1 566.3L556.0 567.9L553.1 569.2L553.3 570.1L558.2 570.7L560.1 571.6L565.5 572.5L567.4 572.1L571.7 569.0L573.3 569.0L574.4 571.1L573.7 571.7L574.5 575.7L576.3 575.2L579.0 579.1L579.1 581.1L581.7 582.7L582.6 584.0L585.6 583.5L589.7 584.5L591.6 584.0L593.8 584.8L593.8 587.4L592.7 590.6L593.7 592.0L591.1 596.0L589.2 597.1L586.8 596.4L587.2 598.3L585.7 600.3L583.6 601.5L582.6 603.9L580.8 604.5L580.6 606.7L583.2 607.7L583.1 610.1L585.2 609.3L585.7 611.2L583.1 614.0L585.2 614.8L587.6 612.8L588.7 613.7L594.6 612.3L594.8 613.9L595.9 613.6L598.7 614.9L599.4 613.2L601.3 612.3L602.7 612.8L605.3 612.0L606.2 610.3L605.2 605.2L606.6 604.5L608.6 605.6L614.1 601.5L615.3 601.0L618.1 601.8L621.3 603.9L624.6 601.7L626.2 603.1L626.5 606.2L629.6 606.9L631.3 605.6L633.7 605.4L632.7 607.4L633.9 608.2L634.2 614.2L637.6 617.8L639.2 620.8L640.8 621.9L644.6 621.3L646.0 619.6L646.9 617.0L649.4 616.1L649.6 614.1L648.8 613.2L644.9 611.8L644.6 610.3L646.9 605.9L649.4 604.8L648.9 602.4L647.2 601.8L646.4 599.8L647.6 599.0L647.4 596.7L643.4 596.6L641.7 598.6L639.7 598.0L632.0 596.9L631.7 595.3L637.6 591.6L639.1 590.1L638.8 586.3L640.6 584.1L640.4 582.7L637.0 582.5L633.1 585.1L630.9 585.1L627.2 581.7L632.0 575.0L632.8 574.3L636.9 574.3L637.9 573.5L636.8 570.9L639.6 569.9L639.7 568.6L636.2 566.1L635.5 564.6L636.0 562.7L638.5 560.7L641.1 559.5L642.1 557.5L641.3 555.4L643.5 553.1L641.5 552.6L640.4 550.0L641.7 547.9L643.7 546.6L648.4 546.1L650.7 544.4L653.0 543.7L654.6 542.2L653.8 539.0L651.3 538.1L649.0 538.3L647.2 537.1L648.9 535.3L650.8 535.3L651.2 534.1L654.1 533.3L654.8 534.4L658.6 532.4L662.5 532.4L661.7 529.9L660.2 530.7L660.7 525.2L664.3 524.1L664.4 520.6L663.7 520.9L663.1 518.0L665.9 517.1L663.2 516.2L663.6 514.5L665.9 512.1L668.2 512.5L670.1 511.1L671.8 511.6L673.8 509.1L676.3 508.9L680.0 505.3L681.9 502.4L684.3 502.3L688.0 500.2L691.5 499.0L693.8 499.4L698.7 499.2L703.0 501.7L706.3 500.6L711.1 502.5L712.9 504.4L714.8 502.3L715.5 495.0L716.7 494.3L717.1 490.6L715.8 484.5L715.0 483.1L712.1 471.4L711.0 470.3L709.6 465.0L703.1 462.7L702.1 459.2L697.8 459.4L697.7 456.4L699.0 450.7L699.0 446.4L701.9 442.1L702.0 440.5L700.1 436.2L701.5 434.0L706.1 432.3L710.8 431.5L713.5 429.5L714.2 422.6L709.4 419.4L709.8 417.8L702.1 417.4L695.8 419.1L692.8 417.0L693.6 415.0L697.0 413.5L698.3 409.5L701.8 405.9L703.9 403.0L704.3 398.8L703.6 395.7L698.4 395.5L694.8 397.0L686.0 402.3L684.1 402.1L680.3 399.1L676.1 396.7L672.2 395.5L670.0 395.8L667.9 396.9L661.6 404.0L657.7 405.2L656.4 408.1L654.1 410.5L652.8 412.7L650.8 413.5L648.5 411.8L646.0 408.7L644.5 404.9L641.7 402.3L638.1 401.8L633.8 404.0L633.4 405.6L634.4 408.5L633.3 411.0L629.9 415.6L627.8 416.5L627.8 419.8L625.2 422.3L623.8 421.4L624.7 418.2L626.7 417.0L623.5 415.0L623.5 411.1L622.0 407.0L620.0 404.7L617.9 404.8L615.3 403.9L611.3 406.1L605.8 406.0L603.5 411.3L597.9 415.8L592.2 417.3L588.4 420.5L583.9 423.1L579.0 426.7L574.7 427.6L573.8 428.3L572.7 433.1L568.1 435.6L566.0 440.8L565.7 446.6L567.8 452.2L568.1 456.4L570.5 460.1L572.9 461.4L573.0 462.9L569.3 465.7L564.8 467.4L562.9 468.8L561.0 472.2L559.7 477.4L558.5 479.6L558.5 483.8L557.9 485.1L555.3 487.0L554.0 486.9L550.0 484.5L548.8 484.5L545.1 490.7L542.1 491.8L539.0 489.3L537.2 485.3L535.3 485.4L533.3 486.9L530.9 489.7L526.2 491.4L526.0 492.2L522.7 492.7L521.0 493.9L519.5 496.7L518.6 502.2L522.7 505.8L525.4 507.3L526.7 509.2L526.5 511.8L525.2 516.7L525.1 520.4L526.8 525.6L525.3 528.1L519.9 529.0L518.5 530.4Z"><title>贵阳市</title></path>
+<path class="region" id="liupanshui" data-city="liupanshui" fill-rule="evenodd" d="M205.9 722.8L206.4 725.4L208.7 726.7L206.9 728.5L209.7 731.5L209.5 733.8L210.5 734.9L214.8 734.6L216.4 735.8L216.2 738.9L218.5 737.2L219.7 735.4L223.8 737.3L225.3 737.5L226.5 739.1L225.6 741.5L227.5 743.1L227.8 749.9L227.1 753.0L224.8 753.9L226.8 756.4L227.6 759.2L229.6 758.4L230.2 754.8L236.0 754.8L238.7 752.4L240.2 752.0L241.5 749.7L243.0 748.7L247.0 750.6L246.3 749.0L247.3 748.1L248.6 749.2L248.0 750.9L248.5 753.1L247.6 756.6L247.6 758.9L246.3 760.8L246.7 764.5L246.4 769.4L245.5 771.2L246.3 773.0L249.3 774.1L250.5 772.6L254.9 775.5L254.5 776.1L258.8 780.0L262.2 779.8L263.9 781.5L265.5 780.8L266.3 778.1L267.1 777.4L270.5 780.3L271.6 783.2L271.1 786.0L271.9 786.9L275.0 785.7L282.7 784.6L287.7 785.3L294.3 784.3L296.3 783.0L299.0 779.3L302.6 782.5L305.4 780.4L305.7 779.3L304.4 778.0L302.3 777.8L300.0 776.3L299.1 772.6L299.1 770.3L300.8 764.8L302.9 761.4L306.4 757.6L309.9 750.5L309.7 745.9L310.1 744.1L308.1 742.8L305.6 742.9L304.2 741.3L304.5 736.6L303.6 734.4L301.3 731.7L301.0 730.4L302.6 728.2L307.0 724.8L307.9 723.1L309.2 717.4L308.5 713.3L303.8 706.7L302.5 700.8L303.0 699.7L303.0 694.8L305.1 691.6L305.7 688.7L307.8 686.6L309.5 686.9L313.3 683.4L315.8 682.6L316.0 677.1L315.3 675.3L316.5 672.7L313.9 671.1L312.8 668.8L314.6 664.3L314.5 662.2L316.2 657.3L317.2 655.6L318.0 648.7L319.8 646.6L320.9 644.5L322.8 644.1L326.9 639.7L324.9 634.0L325.6 631.7L328.2 628.6L330.5 627.2L333.8 624.0L335.8 624.8L336.2 626.0L340.5 626.7L342.8 625.6L346.3 625.7L348.7 628.3L352.1 623.6L357.2 623.8L357.2 625.8L355.4 626.7L356.0 628.5L355.0 634.3L357.4 637.4L358.2 641.1L357.3 644.4L360.9 648.6L362.7 652.9L364.1 658.0L365.5 660.1L367.8 661.2L368.6 660.1L367.6 659.0L369.8 655.7L372.6 655.0L376.4 655.8L386.6 653.8L390.9 654.9L395.2 654.1L398.5 654.1L402.8 653.6L410.7 651.5L412.5 649.8L415.6 645.6L419.0 642.9L422.5 642.3L425.1 644.6L426.8 645.3L427.9 643.0L429.0 635.4L430.4 631.3L429.3 627.5L430.1 626.4L431.7 626.9L433.4 629.9L436.1 629.6L440.1 631.2L439.9 628.8L441.9 627.2L441.8 625.9L443.6 624.7L445.6 624.5L446.9 625.5L449.2 624.5L448.0 620.9L446.1 622.3L441.9 618.6L438.7 617.1L433.9 617.4L428.9 617.0L426.7 614.3L426.7 612.5L422.7 614.0L421.0 612.7L418.2 614.5L416.3 614.5L416.6 612.3L415.2 611.7L413.0 614.2L411.4 613.0L409.6 609.9L406.3 607.2L406.0 602.7L408.4 600.0L408.8 596.5L409.9 593.0L410.9 591.5L414.1 588.9L417.4 587.9L415.6 583.7L413.4 577.3L413.2 574.2L411.2 572.5L403.1 572.6L401.0 572.0L398.6 568.8L393.7 568.7L389.9 567.6L388.2 564.8L386.6 566.4L383.6 562.2L385.2 560.9L385.8 559.0L381.9 558.6L379.9 555.8L375.7 554.6L373.3 557.2L368.6 557.0L367.6 556.2L362.4 554.3L360.7 552.3L361.5 548.1L361.2 546.3L358.4 545.1L356.5 543.3L353.9 543.4L350.2 546.0L349.0 545.2L348.0 541.1L346.1 539.1L346.7 536.6L344.5 537.5L343.6 536.9L342.1 533.4L339.8 532.0L341.0 530.7L341.2 527.4L338.8 522.5L338.6 518.1L341.1 514.2L341.1 512.6L339.4 510.1L334.5 508.7L333.9 507.0L336.2 505.5L336.2 504.5L333.0 501.1L326.8 499.8L324.4 497.1L324.7 494.1L328.5 490.5L329.2 487.5L328.1 480.2L324.6 480.8L319.5 483.0L315.8 486.9L314.0 490.3L312.1 494.6L310.5 496.7L307.8 496.9L303.0 493.2L301.9 491.9L301.3 489.1L299.8 487.1L298.2 486.3L295.6 487.4L294.0 491.0L290.6 494.3L289.8 497.4L287.7 499.9L285.6 501.5L283.0 505.0L283.0 509.5L284.1 515.7L283.9 518.8L283.1 520.6L284.2 522.5L283.9 524.0L281.4 525.0L280.9 528.5L281.0 532.5L279.7 534.7L272.3 539.7L271.2 541.4L271.8 545.3L272.0 549.6L271.2 552.4L268.1 553.8L269.2 556.8L265.6 557.2L252.8 552.5L251.2 553.0L251.0 556.1L254.7 556.4L258.6 559.1L259.6 561.4L262.7 565.1L261.5 568.2L261.6 570.1L263.3 572.6L267.2 573.4L267.2 576.4L267.9 578.2L267.3 580.9L270.0 584.2L270.5 586.0L269.7 587.2L268.2 586.9L266.2 588.7L266.3 592.6L263.9 593.6L259.8 593.8L258.4 595.1L254.6 596.1L252.8 600.4L250.6 603.0L248.3 604.5L246.0 608.5L247.4 615.6L245.5 617.4L245.6 619.3L243.7 623.5L242.2 624.9L242.1 631.7L243.4 633.8L243.4 638.0L241.6 640.9L240.3 641.3L238.7 643.7L235.3 642.4L233.1 640.5L231.9 640.8L231.2 642.5L234.1 647.0L233.4 650.8L232.3 651.6L233.7 655.5L232.3 657.9L232.4 660.0L229.2 665.1L228.8 667.2L229.6 668.4L228.2 671.3L225.1 673.0L224.1 674.7L224.8 678.0L226.9 677.3L227.8 678.0L228.1 681.3L228.8 682.6L226.7 684.7L225.7 687.8L226.9 691.0L226.4 692.4L224.4 693.7L223.6 696.5L222.1 696.3L222.3 698.5L221.3 703.3L220.1 703.5L219.1 706.3L217.0 709.1L215.7 709.4L213.3 707.6L213.5 706.4L209.4 703.6L208.6 705.8L209.1 708.1L208.2 708.9L208.4 714.6L207.2 718.3L207.0 721.7L205.9 722.8ZM254.6 513.1L255.7 514.9L260.8 516.1L264.8 515.9L265.5 513.9L266.7 513.5L269.9 509.2L270.2 507.6L274.1 502.5L273.3 494.6L272.6 492.9L270.5 492.8L267.6 495.3L264.9 495.8L264.2 492.3L262.8 490.7L261.2 498.2L260.6 499.1L256.6 502.6L255.5 505.2L256.7 508.3L256.5 510.4L254.6 513.1Z"><title>六盘水市</title></path>
+<path class="region" id="zunyi" data-city="zunyi" fill-rule="evenodd" d="M429.7 180.2L431.4 181.8L430.2 183.5L430.3 186.6L433.6 187.9L435.5 188.1L436.4 192.6L435.5 194.6L436.8 196.2L437.2 199.5L438.5 200.9L437.5 201.4L437.0 205.2L434.9 208.8L435.0 211.3L436.7 209.8L438.1 211.4L440.2 211.5L442.4 214.3L443.3 216.5L446.2 217.3L447.2 217.0L450.5 218.8L451.9 217.8L451.4 215.1L452.3 212.5L455.9 211.6L460.2 211.7L457.6 209.7L457.6 207.9L460.1 206.4L461.3 207.8L462.1 211.1L464.0 212.1L466.5 212.1L468.4 216.7L471.1 222.3L473.4 223.3L475.3 222.2L475.6 224.1L478.1 225.7L476.5 230.5L474.7 232.4L472.9 238.5L473.0 240.8L474.3 243.0L476.0 244.5L475.6 246.6L478.9 248.2L480.4 246.4L484.4 245.2L486.1 245.8L487.5 243.6L490.6 244.7L491.9 246.0L492.8 250.5L494.4 250.4L494.6 249.0L499.2 248.2L500.5 250.3L502.8 250.7L503.2 250.0L501.6 246.0L503.4 244.6L507.4 243.8L509.3 242.2L513.0 240.0L516.4 239.8L518.5 239.1L521.9 239.9L527.4 242.7L529.9 245.0L532.6 245.4L533.3 248.4L535.9 249.0L536.8 252.4L539.9 253.5L540.8 256.0L542.8 258.5L542.6 261.7L541.1 262.0L538.8 265.7L539.3 269.0L543.2 270.7L545.6 270.0L547.6 270.6L548.9 273.3L551.3 275.3L551.5 277.6L552.9 278.6L553.4 280.4L551.0 283.2L549.9 283.6L550.1 288.0L548.6 289.0L549.4 290.8L553.0 291.0L554.3 293.0L553.0 294.6L555.1 295.4L555.4 297.3L554.5 299.3L551.5 302.5L551.9 303.8L553.7 305.0L556.2 304.8L555.8 306.1L552.3 308.1L549.8 308.3L543.1 313.4L538.7 316.3L536.7 316.3L535.6 317.5L532.5 317.1L530.2 318.7L527.8 317.3L525.4 317.1L521.6 315.0L518.9 314.1L515.1 313.8L510.6 314.6L507.9 314.4L507.1 315.6L507.7 317.0L500.9 320.2L497.6 320.2L497.2 324.7L497.9 326.3L498.5 332.3L497.9 336.2L499.3 336.8L503.1 335.4L507.2 334.9L507.9 336.3L511.8 336.7L511.9 337.7L515.7 339.1L515.2 342.6L516.8 346.2L518.9 345.9L520.1 349.5L523.3 353.4L524.9 356.2L526.6 356.5L533.2 354.8L537.1 357.7L539.2 356.3L538.0 353.4L538.8 351.9L542.0 349.3L544.7 347.9L544.3 346.5L545.6 345.4L547.3 348.1L550.4 349.0L551.5 351.3L554.4 352.7L555.2 355.6L554.8 359.4L551.8 361.2L550.3 364.4L550.4 365.7L552.6 370.4L554.3 372.7L557.9 372.1L559.7 373.2L561.3 370.5L566.6 368.2L568.5 366.7L571.5 365.7L575.1 366.8L576.6 369.5L578.8 369.1L580.4 370.6L585.1 372.5L586.8 372.4L587.9 371.1L587.1 367.3L589.2 366.0L590.8 366.7L591.3 364.5L593.9 364.4L597.4 362.2L599.3 361.6L601.9 362.3L603.9 364.2L607.2 366.0L609.0 370.4L612.4 374.7L616.8 374.7L618.3 376.9L618.1 381.1L620.6 383.9L621.0 386.1L619.6 391.4L616.7 395.5L616.7 397.2L620.0 404.7L622.0 407.0L623.5 411.1L623.5 415.0L626.7 417.0L624.7 418.2L623.8 421.4L625.2 422.3L627.8 419.8L627.8 416.5L629.9 415.6L633.3 411.0L634.4 408.5L633.4 405.6L633.8 404.0L638.1 401.8L641.7 402.3L644.5 404.9L646.0 408.7L648.5 411.8L650.8 413.5L652.8 412.7L654.1 410.5L656.4 408.1L657.7 405.2L661.6 404.0L667.9 396.9L670.0 395.8L672.2 395.5L676.1 396.7L680.3 399.1L684.1 402.1L686.0 402.3L694.8 397.0L698.4 395.5L703.6 395.7L705.1 392.7L710.0 387.1L711.8 386.5L711.1 384.1L713.8 381.7L714.9 379.7L715.3 376.4L715.0 372.4L716.4 371.9L718.7 374.1L722.2 375.1L727.3 375.6L729.6 374.2L730.9 374.5L730.2 378.5L733.8 378.9L733.1 380.2L735.3 381.3L737.7 383.7L737.9 386.0L733.8 389.5L733.7 393.6L735.6 394.5L738.2 394.2L739.4 396.1L739.4 398.1L741.2 398.2L743.8 392.4L746.8 393.7L747.9 393.3L753.6 392.6L754.8 394.1L755.4 397.0L755.8 403.5L751.1 406.9L750.8 410.2L749.0 410.9L747.9 412.6L748.8 415.9L748.4 418.0L751.1 417.8L753.7 419.9L753.3 421.3L755.1 422.6L757.0 425.1L759.3 424.2L759.5 422.2L757.5 418.5L758.4 417.2L760.4 421.0L762.4 422.7L764.3 422.5L766.5 420.8L765.8 418.7L763.7 415.5L764.8 414.6L771.1 412.8L772.6 412.7L775.5 414.5L779.6 412.8L782.0 412.8L781.3 415.4L780.3 416.5L780.9 418.2L783.7 419.1L786.8 418.9L791.0 420.3L794.6 420.7L797.6 422.3L802.0 422.3L803.4 424.0L800.2 425.1L799.9 427.4L805.6 428.0L810.7 428.3L812.3 427.1L812.7 428.6L814.6 429.0L811.1 431.3L810.0 433.6L815.5 432.6L815.6 435.2L817.5 437.0L820.8 436.9L821.5 436.1L821.3 433.7L821.0 430.5L821.6 430.0L824.8 430.4L827.6 427.8L827.8 426.5L832.8 427.2L836.2 425.9L834.9 423.8L835.2 422.9L837.3 422.7L841.9 420.6L844.7 420.0L846.8 418.3L847.9 414.5L846.7 412.3L843.1 411.3L841.7 409.1L841.1 405.9L839.3 405.3L837.0 403.0L833.6 403.9L832.8 401.0L834.1 398.9L833.9 396.6L832.2 396.0L829.3 397.5L827.2 400.2L829.3 402.3L829.2 403.8L826.5 403.7L824.9 401.4L825.3 400.3L822.9 397.6L818.8 398.4L816.4 400.6L810.1 401.7L807.6 400.3L807.9 397.3L803.2 396.5L802.3 394.9L803.4 392.2L800.2 390.0L800.8 388.8L806.9 388.3L806.4 386.4L806.3 379.8L805.3 378.7L802.2 378.7L799.3 376.9L799.0 375.6L800.3 372.5L803.4 370.5L804.8 370.7L808.1 369.5L811.7 359.7L814.4 357.2L818.0 357.9L821.3 357.9L822.8 356.9L824.3 354.6L825.1 350.2L824.3 346.2L824.4 343.2L827.7 335.8L830.3 333.0L830.9 330.9L828.7 324.1L828.7 320.5L829.3 319.0L831.8 316.2L831.5 314.0L829.5 314.1L829.4 311.2L826.1 308.1L824.5 304.8L821.9 301.5L821.9 294.9L823.7 291.1L825.0 289.8L828.0 289.1L825.9 285.0L825.5 283.4L825.8 278.6L826.5 276.5L829.6 271.1L828.7 269.6L826.4 267.7L822.0 261.4L821.2 259.2L820.1 260.7L818.9 260.0L817.4 264.1L816.2 264.0L812.9 265.4L812.2 261.9L809.0 262.2L809.0 258.4L807.9 257.9L805.3 258.6L804.4 257.0L803.0 257.3L804.3 255.2L804.1 253.2L806.5 247.1L807.2 242.9L807.6 237.7L807.3 235.9L809.4 237.5L810.8 236.0L812.9 235.8L815.6 232.2L816.9 232.7L817.4 230.4L817.9 223.6L817.2 220.9L818.0 215.6L817.4 211.7L817.3 205.8L818.1 202.2L819.5 199.9L827.5 199.9L826.3 197.5L830.1 197.1L833.5 198.0L836.4 197.3L839.4 200.1L840.5 200.0L841.3 197.1L838.2 194.7L836.4 194.5L834.3 192.0L835.7 189.6L835.8 186.5L837.2 184.9L839.6 186.1L842.9 185.2L842.5 187.6L838.1 188.1L838.2 189.7L840.3 188.8L842.2 189.5L842.4 191.1L844.5 193.5L845.5 193.9L843.2 194.9L842.1 196.1L843.9 197.2L845.6 200.3L847.5 200.8L850.0 196.4L852.8 189.9L852.1 187.7L849.5 185.7L850.8 183.6L851.4 180.2L849.4 176.8L849.7 174.8L853.2 171.7L853.1 169.7L851.1 166.9L848.6 165.6L847.7 164.3L849.7 162.0L847.7 158.7L847.6 157.0L851.7 153.0L855.3 151.6L855.6 150.3L857.1 151.4L860.8 150.0L863.3 147.0L862.2 145.4L866.0 142.0L869.2 140.7L871.1 138.1L872.4 133.9L872.4 128.2L872.9 126.8L874.7 126.5L875.7 124.1L877.9 121.5L876.8 113.6L874.7 116.5L873.7 116.8L872.2 114.9L868.4 108.1L868.3 106.1L865.4 106.2L863.2 103.5L864.3 97.1L864.9 91.5L863.9 89.2L861.3 87.9L859.5 85.7L859.7 83.0L856.3 78.5L854.7 77.0L854.7 73.9L853.7 67.1L854.6 64.6L853.0 61.7L847.3 67.9L847.0 69.3L845.3 70.9L840.0 71.8L832.4 71.8L829.2 71.6L825.4 76.9L821.8 76.7L821.0 81.0L819.1 81.6L818.3 86.0L813.9 85.2L811.5 83.0L808.5 81.4L810.3 77.2L810.7 71.8L809.3 71.6L807.3 70.1L804.1 69.2L804.9 62.5L806.7 57.9L808.5 51.5L805.9 50.1L803.6 47.2L802.4 46.9L801.2 44.6L799.8 44.1L799.7 41.2L798.3 39.8L796.3 41.9L793.7 43.2L794.2 44.4L792.7 48.2L790.8 48.6L789.2 51.1L783.0 49.8L782.5 46.9L780.2 47.3L777.2 46.4L775.2 46.9L773.4 46.4L772.4 47.6L772.4 49.8L770.4 49.4L769.7 47.8L770.6 46.5L769.0 45.1L768.2 42.6L768.0 38.3L767.0 36.0L764.4 36.0L763.6 37.8L760.6 40.6L757.7 40.8L753.0 44.6L750.4 45.4L748.6 44.2L748.9 40.6L745.0 39.0L742.5 41.6L738.6 42.1L738.4 45.1L740.0 47.2L739.3 49.2L739.3 51.7L741.5 52.2L742.6 53.6L740.0 59.9L736.5 60.7L734.8 59.5L732.6 60.7L733.7 63.9L734.0 67.2L736.3 67.0L737.0 70.7L733.9 73.2L731.7 76.5L732.8 79.5L737.3 79.6L738.6 81.9L738.8 83.7L740.1 86.0L741.6 87.1L744.5 87.0L744.9 89.2L743.6 91.1L741.4 92.8L740.2 95.5L740.5 99.6L738.9 99.3L736.5 103.7L737.1 105.2L735.0 107.6L732.2 108.3L730.9 107.3L726.1 109.0L728.4 111.2L725.0 115.1L721.4 115.7L716.7 117.1L714.0 118.4L712.4 120.7L712.6 123.4L711.5 124.3L706.7 122.2L706.7 119.1L705.7 117.9L705.3 114.1L706.2 111.5L708.0 109.9L702.6 109.6L702.9 107.8L704.6 103.8L702.4 102.2L703.2 101.8L702.3 99.8L700.7 101.5L700.4 100.1L697.8 101.4L695.8 100.9L694.1 102.1L693.4 100.0L685.6 99.6L684.5 102.5L681.5 104.1L679.3 103.7L679.9 102.1L681.5 101.6L680.5 98.5L678.1 99.4L676.9 102.5L679.1 103.6L675.7 104.7L675.7 101.9L674.6 101.1L671.8 101.0L672.3 105.2L669.9 105.5L669.5 106.4L666.2 107.1L667.2 111.2L665.7 114.4L665.8 116.1L667.1 118.8L666.9 121.8L663.5 121.9L660.7 123.3L660.5 121.3L659.1 120.4L658.4 118.4L655.8 115.0L652.7 117.7L651.4 116.7L649.5 118.0L647.4 120.9L645.7 121.9L645.3 120.7L642.4 120.6L641.2 123.5L640.3 123.0L638.7 125.4L639.5 129.0L643.7 131.5L645.4 134.8L643.9 135.0L644.0 136.8L645.3 138.0L648.9 137.7L648.5 140.0L646.1 145.9L646.6 146.1L646.0 150.8L639.6 151.2L640.3 153.0L639.3 155.8L635.9 157.6L634.7 155.1L633.5 154.3L633.3 152.4L631.2 150.7L630.3 153.2L627.6 153.4L627.5 157.8L628.9 159.4L631.3 160.4L631.1 162.5L628.6 163.6L626.7 163.6L623.8 164.6L622.2 166.7L621.5 169.1L621.9 171.3L625.1 176.8L625.4 181.3L623.0 181.9L621.7 183.6L620.2 183.3L618.9 184.4L616.2 183.2L617.0 179.4L615.4 177.8L613.7 178.4L610.7 176.4L608.7 178.8L605.5 176.7L605.8 174.2L601.9 175.3L599.0 172.9L597.6 173.5L598.7 175.0L598.8 176.7L594.7 177.9L593.8 175.4L594.7 173.8L593.3 172.3L594.8 170.3L597.5 170.4L598.3 168.8L602.8 165.3L603.1 162.7L601.4 156.7L602.4 153.8L604.7 154.7L606.0 154.1L606.5 151.1L605.1 148.9L603.4 148.4L603.2 147.0L607.3 147.0L609.0 146.0L607.7 143.1L606.2 144.3L604.8 144.1L603.2 142.6L602.6 140.1L603.5 138.3L601.2 139.1L599.9 137.8L598.0 137.9L597.1 135.8L596.2 135.8L593.3 132.3L593.3 129.7L594.0 127.3L593.6 125.4L591.2 122.8L588.8 122.6L588.8 121.1L586.9 120.6L586.6 118.1L584.5 117.8L581.4 115.7L578.9 111.8L578.6 110.6L576.4 111.0L577.5 111.9L575.0 113.7L574.6 115.4L576.0 115.9L576.6 117.5L574.7 118.3L575.1 121.7L576.4 124.4L581.9 128.6L582.6 132.9L584.8 133.3L585.7 138.5L587.8 140.6L586.4 143.6L583.5 143.7L584.1 148.7L583.2 150.1L583.2 152.0L582.1 152.6L582.0 155.5L585.3 160.0L587.1 159.8L584.5 162.3L582.8 158.3L578.5 155.8L577.4 157.8L579.3 160.4L580.8 163.5L583.8 166.2L583.2 168.2L581.8 167.5L580.2 168.9L578.1 168.6L577.3 166.8L574.9 166.2L575.1 165.2L572.9 163.4L571.6 163.9L569.8 162.8L568.0 162.7L565.6 161.1L563.3 163.1L564.0 164.6L561.2 167.6L562.1 168.6L561.2 170.0L561.4 172.7L562.4 173.4L561.7 176.1L562.1 178.8L557.7 178.7L557.0 179.9L555.7 178.6L553.8 178.3L552.6 175.8L549.7 174.2L547.5 169.7L547.3 167.6L544.8 167.4L544.6 168.5L540.8 167.2L537.6 163.2L533.9 160.7L532.3 161.7L530.1 159.9L528.7 157.6L528.7 155.4L526.8 153.1L526.4 150.0L525.5 148.6L523.1 148.5L521.8 146.9L519.2 147.8L516.8 147.3L517.7 149.2L514.7 148.6L513.8 145.0L511.2 143.7L512.5 142.1L510.8 138.9L508.4 137.7L508.5 138.9L504.4 137.5L502.2 137.2L503.1 135.0L500.9 134.7L501.9 132.5L500.0 131.9L498.5 128.9L496.9 128.0L493.4 127.3L491.4 124.4L491.0 129.3L489.1 131.5L489.3 133.6L487.0 134.2L485.5 135.8L485.9 139.7L483.5 140.3L480.3 142.2L477.9 141.9L478.3 145.6L479.9 146.2L479.0 147.1L478.6 150.9L478.1 151.4L480.7 153.4L478.6 154.4L477.2 156.4L475.6 155.0L472.8 156.0L471.2 154.3L468.7 155.7L462.2 154.9L459.9 153.4L458.8 155.8L455.2 157.4L455.2 155.1L453.7 152.6L451.8 152.8L448.9 157.4L447.5 158.1L445.3 157.0L444.1 157.8L443.9 162.4L442.5 163.7L442.7 168.2L440.4 167.8L439.2 170.3L436.7 170.4L435.4 171.5L432.2 171.4L432.9 173.3L431.4 177.9L430.6 177.9L429.7 180.2ZM828.9 432.9L829.3 434.6L830.6 435.3L830.9 436.1L833.5 435.6L833.5 434.5L831.7 433.4L830.6 432.1L828.9 432.9Z"><title>遵义市</title></path>
+<path class="region" id="anshun" data-city="anshun" fill-rule="evenodd" d="M367.6 659.0L368.6 660.1L369.6 659.7L370.1 662.1L368.8 666.6L370.7 669.4L374.0 670.6L376.7 674.4L379.1 676.9L382.7 678.8L384.9 678.9L388.0 678.0L389.7 679.9L389.1 686.9L390.0 691.0L392.3 693.9L397.1 698.1L398.8 698.2L400.8 700.2L403.1 703.6L408.4 706.1L410.1 708.9L413.6 712.3L416.4 716.2L419.2 716.2L422.4 712.8L424.3 712.8L432.1 719.3L434.8 720.4L439.3 721.2L442.0 722.7L443.5 724.3L446.5 732.0L448.7 734.1L450.9 739.8L453.9 741.6L455.0 745.4L459.7 754.2L460.2 759.9L465.1 761.4L468.4 763.2L475.8 766.8L478.7 768.8L481.1 767.4L481.3 766.1L484.4 766.9L486.5 765.8L484.4 763.7L485.1 761.7L482.6 759.5L481.9 755.5L482.6 754.0L485.8 751.5L493.7 746.4L495.7 743.7L493.7 741.3L491.6 742.0L490.4 740.8L490.6 739.2L492.0 737.9L493.4 735.0L493.9 732.2L495.3 735.2L494.7 737.6L495.6 740.5L500.9 740.3L503.3 742.0L505.4 742.5L506.7 739.8L506.3 738.0L508.0 737.7L510.0 734.8L511.3 735.1L510.7 737.0L513.6 738.8L514.8 741.3L513.1 744.8L514.2 745.9L512.7 747.2L511.5 746.7L508.8 747.4L508.8 748.9L512.7 752.2L516.1 751.5L520.3 756.7L518.1 758.1L518.9 762.6L521.2 762.6L523.7 760.4L524.3 757.4L525.4 758.1L525.1 760.5L527.7 761.1L530.0 759.5L531.2 762.5L532.8 764.5L534.7 769.6L535.9 774.3L540.4 772.8L542.4 772.8L547.9 775.0L549.4 776.6L552.7 781.3L554.1 782.0L556.5 781.6L562.7 779.3L565.6 779.5L569.0 780.4L571.1 779.0L570.0 775.1L566.0 772.1L564.3 773.0L565.0 769.6L567.3 769.7L569.1 767.2L569.1 765.5L567.6 762.9L565.1 762.4L566.4 760.5L565.0 760.3L565.4 756.3L566.7 754.2L568.7 754.4L571.8 748.2L572.1 746.0L571.5 742.2L572.2 740.8L577.9 734.2L580.7 727.9L581.1 725.5L579.4 724.9L576.1 721.8L572.1 719.5L570.5 720.0L568.0 723.9L566.1 724.7L563.9 724.7L559.7 723.3L556.3 721.3L553.1 720.6L549.6 718.4L548.9 715.8L549.2 713.0L550.6 710.5L550.1 709.8L546.0 710.6L543.5 712.2L539.4 715.6L537.0 714.8L536.9 712.4L540.9 709.8L541.6 706.7L541.1 701.3L539.9 697.0L539.0 696.5L539.4 693.0L538.8 689.8L541.9 687.7L544.0 684.5L544.3 680.2L545.6 679.8L546.0 677.1L548.2 674.1L547.9 673.0L544.7 672.1L544.5 669.3L546.7 669.2L546.0 666.8L546.3 664.4L547.5 663.6L549.8 663.5L550.7 661.4L550.7 659.2L548.7 658.9L549.1 656.8L546.9 656.7L544.5 653.5L542.4 652.9L541.6 654.2L540.0 652.5L540.7 651.1L537.4 653.1L537.3 652.1L536.0 651.1L538.1 647.4L539.2 639.4L541.1 637.6L542.1 639.5L543.3 640.0L546.3 637.6L546.4 635.2L544.5 632.5L541.1 632.3L541.4 631.0L544.3 629.6L545.8 624.1L545.9 620.3L547.1 618.9L548.5 618.8L544.0 614.3L540.1 614.4L538.8 614.0L541.2 610.5L544.6 610.9L545.2 609.8L548.2 608.5L549.6 611.6L551.8 614.4L555.0 614.4L557.1 612.7L559.0 608.3L559.2 602.9L562.6 602.5L565.3 603.8L570.0 605.1L580.6 606.7L580.8 604.5L582.6 603.9L583.6 601.5L585.7 600.3L587.2 598.3L586.8 596.4L589.2 597.1L591.1 596.0L593.7 592.0L592.7 590.6L593.8 587.4L593.8 584.8L591.6 584.0L589.7 584.5L585.6 583.5L582.6 584.0L581.7 582.7L579.1 581.1L579.0 579.1L576.3 575.2L574.5 575.7L573.7 571.7L574.4 571.1L573.3 569.0L571.7 569.0L567.4 572.1L565.5 572.5L560.1 571.6L558.2 570.7L553.3 570.1L553.1 569.2L556.0 567.9L556.1 566.3L557.6 565.9L556.5 563.3L552.6 563.0L552.0 561.8L553.0 556.9L551.3 553.8L547.7 552.7L544.6 550.1L538.9 552.2L536.9 553.4L533.7 553.4L531.6 552.7L528.6 550.3L529.2 548.8L528.1 547.1L529.4 546.5L529.2 544.0L526.4 541.9L525.1 539.0L522.8 536.8L524.1 542.6L521.5 545.4L520.9 546.9L520.8 553.1L519.7 556.2L519.3 560.2L518.4 562.5L517.0 563.8L507.8 568.1L503.9 567.6L500.2 570.0L495.8 571.8L492.3 572.5L490.0 569.7L492.4 568.3L492.8 564.9L491.1 561.6L491.9 559.1L491.7 556.6L490.5 556.0L485.5 558.4L482.7 556.8L481.5 557.1L478.3 559.9L475.2 561.2L470.9 565.2L468.3 566.2L461.3 565.7L458.9 566.3L457.3 569.4L453.9 570.9L451.0 568.4L445.6 570.2L443.7 574.0L441.3 571.9L439.9 573.2L435.9 574.3L429.4 577.2L427.1 578.9L425.1 583.3L420.6 586.3L417.4 587.9L414.1 588.9L410.9 591.5L409.9 593.0L408.8 596.5L408.4 600.0L406.0 602.7L406.3 607.2L409.6 609.9L411.4 613.0L413.0 614.2L415.2 611.7L416.6 612.3L416.3 614.5L418.2 614.5L421.0 612.7L422.7 614.0L426.7 612.5L426.7 614.3L428.9 617.0L433.9 617.4L438.7 617.1L441.9 618.6L446.1 622.3L448.0 620.9L449.2 624.5L446.9 625.5L445.6 624.5L443.6 624.7L441.8 625.9L441.9 627.2L439.9 628.8L440.1 631.2L436.1 629.6L433.4 629.9L431.7 626.9L430.1 626.4L429.3 627.5L430.4 631.3L429.0 635.4L427.9 643.0L426.8 645.3L425.1 644.6L422.5 642.3L419.0 642.9L415.6 645.6L412.5 649.8L410.7 651.5L402.8 653.6L398.5 654.1L395.2 654.1L390.9 654.9L386.6 653.8L376.4 655.8L372.6 655.0L369.8 655.7L367.6 659.0ZM533.4 653.2L534.0 651.0L535.4 651.9L535.5 652.7L533.4 653.2Z"><title>安顺市</title></path>
+<path class="region" id="bijie" data-city="bijie" fill-rule="evenodd" d="M84.2 452.3L85.2 455.2L87.1 457.6L88.0 457.5L88.8 461.2L86.3 462.5L87.8 463.0L90.6 461.8L93.2 459.9L93.5 458.2L97.0 454.4L102.0 454.9L103.7 457.5L106.4 460.3L107.1 463.5L108.9 465.8L110.3 469.5L110.5 471.5L114.1 473.8L114.4 476.9L112.4 480.4L112.1 482.6L112.8 485.3L114.8 488.3L113.9 490.0L111.8 490.2L110.2 491.3L106.5 492.2L105.0 493.0L105.3 494.9L103.8 497.0L102.4 497.3L101.7 500.0L102.1 504.0L104.7 508.4L104.4 510.3L105.4 511.8L105.5 514.0L107.6 516.7L109.7 517.2L112.1 514.9L113.1 515.7L113.8 519.0L112.8 520.7L112.8 522.7L111.4 524.3L111.2 528.9L111.6 532.1L109.5 536.6L113.1 541.0L112.8 545.1L118.1 547.8L120.2 550.4L121.0 554.5L121.9 555.3L125.9 554.9L129.7 558.5L133.4 557.4L135.1 558.1L138.6 558.2L140.0 557.6L145.1 556.7L148.0 557.7L152.9 557.0L154.3 558.6L160.1 558.1L161.8 559.4L165.2 557.1L165.0 552.9L163.9 549.2L164.6 546.7L166.5 545.3L168.9 542.2L169.6 540.6L172.3 536.9L173.6 534.2L175.1 533.1L177.0 533.5L180.4 532.5L182.8 534.7L185.7 534.9L188.1 536.5L192.3 537.7L193.8 536.3L195.6 536.4L197.0 537.8L199.7 537.5L200.1 535.0L204.5 535.7L206.6 539.1L209.4 537.8L213.6 537.5L215.2 535.4L215.6 533.3L218.1 532.1L218.5 529.3L221.3 525.0L221.4 520.7L225.3 519.9L225.7 521.3L227.5 522.7L228.8 524.7L229.0 527.5L231.6 529.3L233.3 532.9L231.8 537.3L231.8 540.9L232.6 542.5L236.7 545.5L239.1 543.6L246.2 544.5L248.5 543.4L251.1 545.7L251.2 547.5L252.5 547.7L252.9 549.9L251.2 553.0L252.8 552.5L265.6 557.2L269.2 556.8L268.1 553.8L271.2 552.4L272.0 549.6L271.8 545.3L271.2 541.4L272.3 539.7L279.7 534.7L281.0 532.5L280.9 528.5L281.4 525.0L283.9 524.0L284.2 522.5L283.1 520.6L283.9 518.8L284.1 515.7L283.0 509.5L283.0 505.0L285.6 501.5L287.7 499.9L289.8 497.4L290.6 494.3L294.0 491.0L295.6 487.4L298.2 486.3L299.8 487.1L301.3 489.1L301.9 491.9L303.0 493.2L307.8 496.9L310.5 496.7L312.1 494.6L314.0 490.3L315.8 486.9L319.5 483.0L324.6 480.8L328.1 480.2L329.2 487.5L328.5 490.5L324.7 494.1L324.4 497.1L326.8 499.8L333.0 501.1L336.2 504.5L336.2 505.5L333.9 507.0L334.5 508.7L339.4 510.1L341.1 512.6L341.1 514.2L338.6 518.1L338.8 522.5L341.2 527.4L341.0 530.7L339.8 532.0L342.1 533.4L343.6 536.9L344.5 537.5L346.7 536.6L346.1 539.1L348.0 541.1L349.0 545.2L350.2 546.0L353.9 543.4L356.5 543.3L358.4 545.1L361.2 546.3L361.5 548.1L360.7 552.3L362.4 554.3L367.6 556.2L368.6 557.0L373.3 557.2L375.7 554.6L379.9 555.8L381.9 558.6L385.8 559.0L385.2 560.9L383.6 562.2L386.6 566.4L388.2 564.8L389.9 567.6L393.7 568.7L398.6 568.8L401.0 572.0L403.1 572.6L411.2 572.5L413.2 574.2L413.4 577.3L415.6 583.7L417.4 587.9L420.6 586.3L425.1 583.3L427.1 578.9L429.4 577.2L435.9 574.3L439.9 573.2L441.3 571.9L443.7 574.0L445.6 570.2L451.0 568.4L453.9 570.9L457.3 569.4L458.9 566.3L461.3 565.7L468.3 566.2L470.9 565.2L475.2 561.2L478.3 559.9L481.5 557.1L482.7 556.8L485.5 558.4L490.5 556.0L491.7 556.6L491.9 559.1L491.1 561.6L492.8 564.9L492.4 568.3L490.0 569.7L492.3 572.5L495.8 571.8L500.2 570.0L503.9 567.6L507.8 568.1L517.0 563.8L518.4 562.5L519.3 560.2L519.7 556.2L520.8 553.1L520.9 546.9L521.5 545.4L524.1 542.6L522.8 536.8L521.6 533.8L518.7 532.0L518.5 530.4L519.9 529.0L525.3 528.1L526.8 525.6L525.1 520.4L525.2 516.7L526.5 511.8L526.7 509.2L525.4 507.3L522.7 505.8L518.6 502.2L519.5 496.7L521.0 493.9L522.7 492.7L526.0 492.2L526.2 491.4L530.9 489.7L533.3 486.9L535.3 485.4L537.2 485.3L539.0 489.3L542.1 491.8L545.1 490.7L548.8 484.5L550.0 484.5L554.0 486.9L555.3 487.0L557.9 485.1L558.5 483.8L558.5 479.6L559.7 477.4L561.0 472.2L562.9 468.8L564.8 467.4L569.3 465.7L573.0 462.9L572.9 461.4L570.5 460.1L568.1 456.4L567.8 452.2L565.7 446.6L566.0 440.8L568.1 435.6L572.7 433.1L573.8 428.3L574.7 427.6L579.0 426.7L583.9 423.1L588.4 420.5L592.2 417.3L597.9 415.8L603.5 411.3L605.8 406.0L611.3 406.1L615.3 403.9L617.9 404.8L620.0 404.7L616.7 397.2L616.7 395.5L619.6 391.4L621.0 386.1L620.6 383.9L618.1 381.1L618.3 376.9L616.8 374.7L612.4 374.7L609.0 370.4L607.2 366.0L603.9 364.2L601.9 362.3L599.3 361.6L597.4 362.2L593.9 364.4L591.3 364.5L590.8 366.7L589.2 366.0L587.1 367.3L587.9 371.1L586.8 372.4L585.1 372.5L580.4 370.6L578.8 369.1L576.6 369.5L575.1 366.8L571.5 365.7L568.5 366.7L566.6 368.2L561.3 370.5L559.7 373.2L557.9 372.1L554.3 372.7L552.6 370.4L550.4 365.7L550.3 364.4L551.8 361.2L554.8 359.4L555.2 355.6L554.4 352.7L551.5 351.3L550.4 349.0L547.3 348.1L545.6 345.4L544.3 346.5L544.7 347.9L542.0 349.3L538.8 351.9L538.0 353.4L539.2 356.3L537.1 357.7L533.2 354.8L526.6 356.5L524.9 356.2L523.3 353.4L520.1 349.5L518.9 345.9L516.8 346.2L515.2 342.6L515.7 339.1L511.9 337.7L511.8 336.7L507.9 336.3L507.2 334.9L503.1 335.4L499.3 336.8L497.9 336.2L498.5 332.3L497.9 326.3L497.2 324.7L497.6 320.2L494.4 319.6L491.5 321.4L484.9 323.8L483.4 320.2L480.6 320.5L478.2 322.2L476.6 321.8L474.3 323.0L472.9 326.1L469.9 328.2L467.9 327.3L464.9 327.1L459.8 325.6L456.9 325.8L449.2 328.1L448.6 330.8L448.9 332.2L445.7 333.7L442.8 333.4L441.5 332.5L439.2 332.3L437.6 333.7L435.5 337.0L433.1 336.8L432.2 335.8L432.0 332.9L429.8 330.8L428.6 328.3L429.0 326.3L424.8 325.1L421.2 325.4L419.4 324.0L417.3 318.9L414.8 318.0L414.0 316.7L409.7 315.2L407.0 314.8L403.7 316.1L402.1 314.7L400.6 314.7L398.9 317.2L397.4 316.0L392.7 317.4L392.5 319.5L391.1 318.1L389.1 318.6L388.1 319.8L385.7 319.8L383.4 323.6L381.1 324.0L379.7 326.5L376.7 330.0L376.7 332.6L378.0 334.9L378.2 337.9L377.1 340.9L375.6 342.1L377.0 343.5L377.4 345.9L374.9 347.7L372.2 350.5L369.1 351.8L368.2 353.7L366.8 353.8L368.0 355.2L366.2 356.5L366.6 357.9L364.8 358.9L365.2 360.1L367.3 359.1L369.1 360.0L368.4 360.9L369.6 365.0L367.8 366.9L367.6 368.7L365.4 369.7L365.1 372.5L366.0 373.7L365.1 376.9L363.8 379.2L364.9 380.1L363.7 383.4L361.3 387.2L358.3 390.5L357.7 392.6L356.5 393.4L356.6 388.6L354.5 387.7L353.6 385.4L351.9 386.2L348.1 384.0L345.8 383.6L341.9 384.9L340.3 383.7L336.4 383.7L334.8 385.3L332.9 385.7L332.7 387.9L330.4 387.0L326.9 391.0L324.8 392.5L319.8 395.3L318.7 395.3L315.2 397.4L314.0 399.3L309.9 401.3L308.5 405.0L306.6 405.4L306.3 406.5L304.0 407.0L302.7 408.2L299.1 405.6L298.8 402.5L300.2 400.2L298.0 398.1L296.6 398.0L294.9 396.3L291.9 395.9L288.8 400.6L288.6 402.4L285.5 403.1L284.9 400.6L282.6 397.7L279.4 399.8L276.9 398.2L272.2 400.0L270.9 399.7L269.9 401.8L267.1 403.2L265.7 402.2L261.3 403.0L258.2 405.0L255.1 404.3L254.0 402.0L250.9 400.3L246.6 400.6L242.7 396.0L242.7 393.9L240.1 389.6L241.8 387.1L239.6 387.7L237.2 386.8L238.3 384.3L233.2 384.4L232.2 383.2L229.8 382.1L227.8 382.1L226.6 380.5L224.5 380.3L223.2 378.4L223.4 376.0L222.0 376.5L215.1 374.0L212.2 375.0L212.0 376.9L210.0 378.6L211.7 380.1L211.6 381.9L210.4 381.8L208.3 385.6L205.9 385.7L203.7 392.0L201.7 393.4L200.7 392.5L200.9 394.5L199.3 394.7L195.4 399.4L195.7 402.6L197.5 404.8L196.0 406.4L192.4 408.1L191.2 406.6L189.1 407.0L190.5 409.0L190.5 410.3L188.7 410.7L185.5 408.8L185.5 410.7L182.7 413.6L178.5 409.5L177.3 407.1L175.4 405.2L175.9 402.1L173.2 400.6L172.4 399.1L167.1 400.4L166.6 399.0L163.5 397.2L162.7 395.7L159.6 394.4L156.2 391.5L156.2 385.0L155.6 384.8L155.4 381.5L153.8 381.3L151.5 383.3L149.3 383.8L148.6 382.7L145.3 382.2L145.2 380.8L143.1 380.5L141.1 378.7L139.9 384.6L138.1 387.8L137.9 389.4L136.4 390.1L136.1 397.2L133.1 400.5L131.1 400.6L130.8 405.5L129.6 405.8L129.6 410.0L126.2 408.8L125.5 411.7L122.6 413.4L118.8 412.8L118.6 416.0L116.5 415.5L116.9 417.2L115.2 420.0L112.3 423.4L109.7 423.6L109.0 426.0L107.6 428.5L106.0 429.8L104.5 433.2L102.3 434.0L103.1 436.8L100.5 439.9L96.8 439.0L94.5 440.6L92.6 440.1L89.7 441.1L88.2 442.7L87.5 445.7L91.0 447.0L93.1 446.5L94.2 451.6L92.2 451.7L88.8 450.3L87.0 448.9L85.4 451.7L84.2 452.3ZM254.6 513.1L256.5 510.4L256.7 508.3L255.5 505.2L256.6 502.6L260.6 499.1L261.2 498.2L262.8 490.7L264.2 492.3L264.9 495.8L267.6 495.3L270.5 492.8L272.6 492.9L273.3 494.6L274.1 502.5L270.2 507.6L269.9 509.2L266.7 513.5L265.5 513.9L264.8 515.9L260.8 516.1L255.7 514.9L254.6 513.1Z"><title>毕节市</title></path>
+<path class="region" id="tongren" data-city="tongren" fill-rule="evenodd" d="M799.0 375.6L799.3 376.9L802.2 378.7L805.3 378.7L806.3 379.8L806.4 386.4L806.9 388.3L800.8 388.8L800.2 390.0L803.4 392.2L802.3 394.9L803.2 396.5L807.9 397.3L807.6 400.3L810.1 401.7L816.4 400.6L818.8 398.4L822.9 397.6L825.3 400.3L824.9 401.4L826.5 403.7L829.2 403.8L829.3 402.3L827.2 400.2L829.3 397.5L832.2 396.0L833.9 396.6L834.1 398.9L832.8 401.0L833.6 403.9L837.0 403.0L839.3 405.3L841.1 405.9L841.9 403.2L848.7 402.1L852.3 402.1L855.3 400.6L860.5 402.0L863.6 401.6L865.4 403.6L866.8 406.4L869.8 408.8L871.9 407.9L873.3 404.9L874.2 400.6L876.6 395.4L878.7 394.0L881.1 393.5L886.9 397.0L889.7 397.6L893.7 396.3L896.4 396.9L899.1 395.1L902.3 391.4L907.9 387.7L911.5 385.7L914.1 382.5L916.3 382.2L917.8 383.2L920.5 383.5L923.4 385.9L924.7 385.3L925.6 382.7L929.0 383.6L930.2 379.8L932.6 374.3L934.6 371.8L937.4 371.7L940.1 373.3L942.0 372.1L943.8 366.6L945.3 364.7L947.3 363.7L948.9 364.1L952.7 366.4L956.3 366.9L960.7 364.3L963.3 364.8L967.9 369.8L969.5 371.0L969.6 373.4L972.2 373.7L971.8 370.3L974.9 370.0L977.5 370.6L978.9 370.0L982.2 370.7L983.8 371.9L984.6 371.2L982.3 367.5L984.0 366.4L985.8 366.4L985.4 368.5L988.8 368.4L992.5 369.1L994.5 370.2L996.6 370.2L1000.1 365.7L1001.8 365.6L1004.0 368.2L1007.8 369.0L1008.3 370.2L1004.9 373.6L1004.7 375.6L1006.2 377.0L1010.7 376.4L1011.5 378.8L1014.2 378.6L1016.7 380.0L1018.9 383.1L1019.2 384.7L1017.0 389.4L1016.4 392.5L1014.3 393.0L1006.6 392.0L1003.7 393.0L1002.3 394.4L998.9 393.6L997.7 394.1L996.0 397.6L993.0 397.8L992.8 394.9L991.7 393.5L990.1 393.3L988.6 394.2L989.8 396.1L986.8 396.3L986.2 398.0L986.8 399.7L989.3 402.3L990.2 405.1L988.7 410.9L986.2 412.7L985.4 418.5L983.6 418.7L982.5 420.8L983.2 422.0L980.0 422.9L979.0 425.1L979.5 426.4L985.7 428.2L986.7 430.7L988.7 432.4L988.7 434.9L990.5 437.2L993.4 438.8L993.8 440.9L996.8 438.3L998.3 433.9L1000.6 433.3L1000.4 430.5L1001.1 429.6L999.3 427.0L1000.4 425.8L997.5 424.9L998.4 422.9L1004.1 420.3L1004.8 418.8L1006.9 418.9L1007.8 417.0L1010.5 414.9L1011.0 412.1L1013.1 412.7L1015.0 412.1L1017.3 409.9L1020.2 411.0L1021.0 408.7L1022.5 407.4L1022.5 405.3L1020.8 400.4L1022.1 399.4L1023.4 401.3L1025.1 402.0L1027.0 399.7L1028.0 400.5L1031.0 399.3L1030.6 396.8L1031.5 395.7L1032.9 396.3L1033.6 394.4L1032.8 393.5L1034.6 389.5L1033.1 387.1L1035.1 386.2L1037.6 383.7L1037.0 381.3L1035.4 382.2L1034.7 384.1L1033.1 384.7L1032.0 383.5L1032.6 382.4L1034.4 383.6L1034.4 381.6L1038.0 377.7L1039.7 377.7L1040.6 379.0L1040.1 384.0L1041.9 383.7L1045.8 380.1L1048.0 377.5L1049.9 377.4L1051.4 379.6L1055.0 381.4L1055.4 383.6L1062.5 382.4L1064.8 382.5L1066.0 380.5L1065.3 372.5L1066.9 370.5L1069.3 369.0L1078.4 360.9L1082.9 358.1L1087.8 358.5L1089.9 355.8L1092.2 356.2L1092.7 355.2L1090.8 351.3L1093.9 344.5L1094.1 343.0L1093.1 338.6L1091.7 335.1L1092.0 334.1L1094.1 333.1L1091.8 330.5L1087.2 328.6L1085.1 326.5L1084.4 324.4L1081.2 325.1L1080.7 324.2L1076.1 325.0L1078.2 321.9L1075.6 320.6L1075.9 317.7L1073.4 315.5L1071.4 314.6L1070.5 313.3L1071.9 311.8L1070.2 311.6L1072.1 309.8L1071.7 305.8L1072.6 302.1L1069.4 298.6L1071.3 296.5L1068.6 296.8L1067.9 293.4L1068.3 291.5L1066.8 289.1L1067.4 287.2L1067.2 284.2L1065.1 279.4L1066.0 277.5L1068.3 276.9L1068.5 272.9L1072.1 270.3L1076.0 269.6L1078.4 265.0L1076.9 262.5L1072.9 259.7L1070.7 259.3L1069.1 263.1L1066.8 264.0L1065.8 265.6L1064.6 265.1L1065.7 256.6L1066.9 255.2L1067.3 251.3L1069.2 249.1L1069.6 246.9L1071.4 244.0L1071.0 240.8L1072.0 240.1L1072.2 237.8L1071.8 234.6L1072.7 231.5L1075.1 228.8L1074.6 226.3L1076.4 225.2L1077.4 221.8L1079.9 219.6L1082.0 219.4L1078.0 217.9L1076.1 218.4L1075.0 220.0L1073.8 219.5L1075.7 216.7L1071.9 214.7L1067.4 218.0L1065.9 218.4L1063.9 217.6L1064.4 214.8L1062.3 212.7L1060.2 211.6L1060.5 210.7L1059.4 206.1L1062.3 202.1L1062.8 199.1L1060.9 198.7L1058.7 195.6L1058.7 193.3L1057.4 187.1L1058.2 183.7L1058.1 181.7L1059.0 178.4L1060.7 177.9L1060.4 175.9L1053.9 179.0L1053.4 179.7L1050.3 178.3L1046.2 180.5L1045.1 183.9L1043.6 185.2L1044.3 186.5L1043.6 188.1L1041.7 188.3L1041.6 191.3L1039.7 190.8L1040.2 193.5L1039.6 194.7L1039.5 197.8L1038.1 201.1L1037.0 202.1L1039.3 203.7L1039.1 204.8L1036.9 206.8L1037.5 209.5L1035.0 214.0L1033.2 215.7L1033.7 216.9L1030.5 220.4L1028.2 221.0L1027.2 223.4L1027.9 226.4L1030.4 229.9L1030.6 232.5L1028.7 233.4L1027.3 235.8L1023.7 232.7L1020.3 231.7L1019.8 229.4L1017.8 228.9L1015.6 232.8L1015.6 237.0L1014.9 238.9L1013.4 240.2L1010.7 240.2L1009.7 238.4L1005.7 236.2L1001.0 234.6L1000.7 233.4L1001.7 231.2L999.3 229.3L998.1 229.7L995.5 229.0L989.9 231.6L988.3 232.8L985.0 231.3L984.5 229.3L982.9 226.8L982.5 224.0L979.7 224.6L978.7 227.6L974.2 230.1L972.8 234.3L971.6 233.1L971.6 228.8L970.1 227.4L968.2 227.5L968.0 222.8L966.3 221.2L966.0 217.3L968.6 214.4L972.5 212.4L973.6 210.6L972.1 208.7L975.0 204.3L974.9 200.6L975.8 197.9L972.4 196.9L972.2 195.1L975.2 188.9L974.3 186.8L969.6 184.5L970.0 182.4L969.1 181.1L967.4 180.9L966.0 179.5L965.6 176.4L963.2 174.6L961.8 178.2L959.6 178.2L956.6 179.6L954.4 179.1L952.1 180.9L951.5 183.4L955.8 186.1L956.4 188.1L959.5 189.8L961.0 193.3L960.1 195.3L957.1 196.2L955.5 197.5L954.1 202.6L954.5 203.7L957.1 202.9L957.4 205.1L955.9 206.8L946.2 208.6L944.8 205.6L940.9 205.1L940.3 201.0L940.5 196.0L942.2 193.2L945.9 192.7L946.0 187.3L944.8 186.6L943.9 183.2L942.1 182.0L942.2 178.8L940.0 175.3L941.1 173.5L939.7 169.4L940.4 168.3L942.5 167.4L946.2 167.2L945.1 157.4L947.6 154.3L950.5 151.4L949.9 148.0L948.3 147.6L945.9 149.1L943.7 147.8L941.8 147.9L942.0 146.1L940.2 144.0L938.6 143.5L937.7 146.1L935.4 146.3L933.8 145.4L931.4 146.5L930.2 147.8L927.6 148.3L927.3 150.4L925.6 149.7L922.2 150.2L920.5 149.0L916.6 149.0L913.7 147.2L908.4 145.6L901.7 140.9L900.3 141.4L898.3 140.2L900.2 136.9L900.9 134.5L900.9 129.3L905.2 124.6L905.7 123.2L907.4 122.3L908.0 119.7L907.6 116.6L906.9 115.8L902.1 114.2L902.2 110.8L900.7 106.1L902.2 103.3L902.6 98.9L901.4 96.3L901.4 91.8L900.8 89.6L899.6 88.4L896.7 87.2L894.9 78.9L894.2 77.7L894.4 74.8L892.4 69.3L894.0 63.4L893.1 62.3L890.4 61.1L887.7 60.8L887.3 63.3L885.9 66.1L885.3 70.3L882.8 72.9L879.8 72.3L880.7 69.3L878.1 67.5L876.3 67.4L875.1 64.7L870.6 65.7L867.3 68.0L863.9 67.9L863.3 65.7L860.0 63.7L853.0 61.7L854.6 64.6L853.7 67.1L854.7 73.9L854.7 77.0L856.3 78.5L859.7 83.0L859.5 85.7L861.3 87.9L863.9 89.2L864.9 91.5L864.3 97.1L863.2 103.5L865.4 106.2L868.3 106.1L868.4 108.1L872.2 114.9L873.7 116.8L874.7 116.5L876.8 113.6L877.9 121.5L875.7 124.1L874.7 126.5L872.9 126.8L872.4 128.2L872.4 133.9L871.1 138.1L869.2 140.7L866.0 142.0L862.2 145.4L863.3 147.0L860.8 150.0L857.1 151.4L855.6 150.3L855.3 151.6L851.7 153.0L847.6 157.0L847.7 158.7L849.7 162.0L847.7 164.3L848.6 165.6L851.1 166.9L853.1 169.7L853.2 171.7L849.7 174.8L849.4 176.8L851.4 180.2L850.8 183.6L849.5 185.7L852.1 187.7L852.8 189.9L850.0 196.4L847.5 200.8L845.6 200.3L843.9 197.2L842.1 196.1L843.2 194.9L845.5 193.9L844.5 193.5L842.4 191.1L842.2 189.5L840.3 188.8L838.2 189.7L838.1 188.1L842.5 187.6L842.9 185.2L839.6 186.1L837.2 184.9L835.8 186.5L835.7 189.6L834.3 192.0L836.4 194.5L838.2 194.7L841.3 197.1L840.5 200.0L839.4 200.1L836.4 197.3L833.5 198.0L830.1 197.1L826.3 197.5L827.5 199.9L819.5 199.9L818.1 202.2L817.3 205.8L817.4 211.7L818.0 215.6L817.2 220.9L817.9 223.6L817.4 230.4L816.9 232.7L815.6 232.2L812.9 235.8L810.8 236.0L809.4 237.5L807.3 235.9L807.6 237.7L807.2 242.9L806.5 247.1L804.1 253.2L804.3 255.2L803.0 257.3L804.4 257.0L805.3 258.6L807.9 257.9L809.0 258.4L809.0 262.2L812.2 261.9L812.9 265.4L816.2 264.0L817.4 264.1L818.9 260.0L820.1 260.7L821.2 259.2L822.0 261.4L826.4 267.7L828.7 269.6L829.6 271.1L826.5 276.5L825.8 278.6L825.5 283.4L825.9 285.0L828.0 289.1L825.0 289.8L823.7 291.1L821.9 294.9L821.9 301.5L824.5 304.8L826.1 308.1L829.4 311.2L829.5 314.1L831.5 314.0L831.8 316.2L829.3 319.0L828.7 320.5L828.7 324.1L830.9 330.9L830.3 333.0L827.7 335.8L824.4 343.2L824.3 346.2L825.1 350.2L824.3 354.6L822.8 356.9L821.3 357.9L818.0 357.9L814.4 357.2L811.7 359.7L808.1 369.5L804.8 370.7L803.4 370.5L800.3 372.5L799.0 375.6Z"><title>铜仁市</title></path>
+<path class="region" id="qianxinan" data-city="qianxinan" fill-rule="evenodd" d="M243.7 901.1L243.9 902.2L248.9 902.9L251.6 905.5L255.0 906.2L256.0 909.0L261.0 915.7L261.7 916.1L267.4 916.5L272.9 918.0L273.9 918.7L273.1 921.2L274.8 922.8L278.3 924.0L280.7 923.2L282.1 918.4L284.3 916.5L291.0 914.8L292.3 913.7L294.4 913.9L297.7 912.8L300.8 907.9L301.8 902.3L303.5 900.5L307.5 898.0L321.8 894.6L327.8 891.8L330.6 891.3L330.7 889.8L329.5 885.9L331.4 882.3L332.0 878.5L331.2 876.2L331.5 874.8L337.0 870.6L337.8 866.4L342.1 863.6L343.6 862.0L346.4 860.7L347.7 857.8L349.9 857.1L351.9 858.3L355.6 853.1L358.6 851.3L361.5 851.2L361.9 853.9L364.6 854.0L365.3 857.0L368.1 856.6L370.3 858.8L369.2 861.5L370.5 863.8L373.0 863.9L378.0 865.0L382.3 864.5L383.2 863.2L387.8 861.2L392.3 861.6L398.5 863.7L401.1 865.4L402.0 867.6L403.4 873.9L405.9 878.8L408.2 879.9L409.7 882.5L409.7 885.7L410.5 887.1L414.9 888.6L418.5 889.2L423.4 889.4L426.5 887.5L429.4 888.2L430.6 891.7L432.6 893.3L436.8 894.3L441.6 893.6L446.3 895.0L449.6 897.5L451.8 900.0L455.5 901.5L456.7 904.3L461.7 907.3L463.5 907.9L467.3 907.6L472.2 905.0L473.6 902.5L476.4 902.3L478.4 903.8L480.6 903.3L487.0 903.4L487.7 907.5L488.9 910.5L490.4 912.5L494.5 915.7L495.2 918.0L499.4 920.9L500.9 921.3L503.7 916.8L504.9 913.4L505.0 911.3L508.3 908.7L511.4 907.2L513.7 907.1L516.5 905.5L517.4 903.4L519.9 902.5L520.8 901.1L521.6 897.3L522.7 896.1L526.2 897.0L529.3 890.7L528.8 888.7L530.9 886.3L531.4 881.2L532.4 879.1L532.0 877.1L530.7 875.0L530.9 872.4L530.0 870.2L528.3 868.9L525.8 864.8L525.2 863.0L522.7 861.0L521.9 859.2L523.3 857.9L527.1 858.7L528.5 859.6L529.9 859.3L530.8 857.4L534.0 853.8L536.2 854.1L538.6 855.7L540.6 855.9L541.9 854.7L544.9 854.3L549.4 855.3L551.4 853.6L554.1 852.5L557.8 852.2L560.6 850.5L563.8 849.3L566.8 849.2L567.8 848.0L571.9 846.9L573.6 846.0L574.4 843.9L576.7 842.5L585.1 840.5L586.9 838.8L586.2 838.2L587.9 835.4L588.3 832.9L587.4 831.2L586.0 830.4L585.3 828.0L582.6 824.1L579.5 820.9L579.3 819.7L576.7 818.0L576.0 819.4L574.7 818.5L573.7 816.3L575.7 816.1L577.3 814.2L582.4 811.3L584.1 808.1L582.5 806.2L582.3 802.8L581.1 799.3L580.1 794.2L576.9 788.9L575.5 787.8L573.2 788.0L569.8 787.4L569.1 785.2L569.6 782.8L569.0 780.4L565.6 779.5L562.7 779.3L556.5 781.6L554.1 782.0L552.7 781.3L549.4 776.6L547.9 775.0L542.4 772.8L540.4 772.8L535.9 774.3L534.7 769.6L532.8 764.5L531.2 762.5L530.0 759.5L527.7 761.1L525.1 760.5L525.4 758.1L524.3 757.4L523.7 760.4L521.2 762.6L518.9 762.6L518.1 758.1L520.3 756.7L516.1 751.5L512.7 752.2L508.8 748.9L508.8 747.4L511.5 746.7L512.7 747.2L514.2 745.9L513.1 744.8L514.8 741.3L513.6 738.8L510.7 737.0L511.3 735.1L510.0 734.8L508.0 737.7L506.3 738.0L506.7 739.8L505.4 742.5L503.3 742.0L500.9 740.3L495.6 740.5L494.7 737.6L495.3 735.2L493.9 732.2L493.4 735.0L492.0 737.9L490.6 739.2L490.4 740.8L491.6 742.0L493.7 741.3L495.7 743.7L493.7 746.4L485.8 751.5L482.6 754.0L481.9 755.5L482.6 759.5L485.1 761.7L484.4 763.7L486.5 765.8L484.4 766.9L481.3 766.1L481.1 767.4L478.7 768.8L475.8 766.8L468.4 763.2L465.1 761.4L460.2 759.9L459.7 754.2L455.0 745.4L453.9 741.6L450.9 739.8L448.7 734.1L446.5 732.0L443.5 724.3L442.0 722.7L439.3 721.2L434.8 720.4L432.1 719.3L424.3 712.8L422.4 712.8L419.2 716.2L416.4 716.2L413.6 712.3L410.1 708.9L408.4 706.1L403.1 703.6L400.8 700.2L398.8 698.2L397.1 698.1L392.3 693.9L390.0 691.0L389.1 686.9L389.7 679.9L388.0 678.0L384.9 678.9L382.7 678.8L379.1 676.9L376.7 674.4L374.0 670.6L370.7 669.4L368.8 666.6L370.1 662.1L369.6 659.7L368.6 660.1L367.8 661.2L365.5 660.1L364.1 658.0L362.7 652.9L360.9 648.6L357.3 644.4L358.2 641.1L357.4 637.4L355.0 634.3L356.0 628.5L355.4 626.7L357.2 625.8L357.2 623.8L352.1 623.6L348.7 628.3L346.3 625.7L342.8 625.6L340.5 626.7L336.2 626.0L335.8 624.8L333.8 624.0L330.5 627.2L328.2 628.6L325.6 631.7L324.9 634.0L326.9 639.7L322.8 644.1L320.9 644.5L319.8 646.6L318.0 648.7L317.2 655.6L316.2 657.3L314.5 662.2L314.6 664.3L312.8 668.8L313.9 671.1L316.5 672.7L315.3 675.3L316.0 677.1L315.8 682.6L313.3 683.4L309.5 686.9L307.8 686.6L305.7 688.7L305.1 691.6L303.0 694.8L303.0 699.7L302.5 700.8L303.8 706.7L308.5 713.3L309.2 717.4L307.9 723.1L307.0 724.8L302.6 728.2L301.0 730.4L301.3 731.7L303.6 734.4L304.5 736.6L304.2 741.3L305.6 742.9L308.1 742.8L310.1 744.1L309.7 745.9L309.9 750.5L306.4 757.6L302.9 761.4L300.8 764.8L299.1 770.3L299.1 772.6L300.0 776.3L302.3 777.8L304.4 778.0L305.7 779.3L305.4 780.4L302.6 782.5L299.0 779.3L296.3 783.0L294.3 784.3L287.7 785.3L282.7 784.6L275.0 785.7L271.9 786.9L271.1 786.0L271.6 783.2L270.5 780.3L267.1 777.4L266.3 778.1L265.5 780.8L263.9 781.5L264.2 784.0L263.9 789.3L265.1 791.5L262.9 792.6L263.1 793.4L266.7 795.4L268.3 793.7L274.6 793.2L274.9 795.9L278.4 797.5L279.4 798.6L283.1 798.9L282.6 797.1L284.7 797.0L287.0 798.2L288.5 800.8L289.9 801.4L291.5 799.6L293.4 799.9L295.3 804.6L292.2 805.6L291.9 808.7L293.2 812.0L291.9 813.6L294.4 817.3L293.6 819.4L291.3 819.1L288.3 815.7L286.5 814.3L284.8 810.9L281.9 808.8L280.3 810.5L278.7 810.8L277.5 812.6L279.2 815.2L278.8 817.9L276.5 820.9L276.4 823.1L272.6 826.5L272.1 830.5L270.9 831.9L270.9 835.6L268.2 837.4L264.2 838.4L259.4 838.6L262.2 839.8L265.0 838.9L268.7 839.0L270.4 839.7L273.3 843.3L274.4 848.4L275.5 851.1L273.4 851.3L270.7 853.1L271.0 855.2L266.9 857.4L267.0 859.8L264.8 861.8L264.9 862.9L262.7 866.1L262.1 868.9L259.2 870.8L257.4 871.1L255.4 872.6L253.8 874.8L251.0 880.4L249.5 881.4L245.7 886.2L245.9 888.0L245.2 890.2L246.6 893.2L245.8 895.7L246.1 897.4L243.7 901.1ZM339.0 866.6L340.2 866.7L342.1 864.8L341.8 864.0L339.0 866.6Z"><title>黔西南布依族苗族自治州</title></path>
+<path class="region" id="qiandongnan" data-city="qiandongnan" fill-rule="evenodd" d="M721.0 572.0L721.8 574.5L723.4 574.3L727.5 579.0L732.5 580.8L735.7 583.5L740.2 584.4L743.1 583.5L746.1 579.1L749.2 578.5L756.1 576.4L758.2 577.8L759.3 583.6L759.2 587.1L760.9 589.9L762.6 587.7L765.4 586.4L770.2 587.5L770.6 589.1L775.0 591.5L776.4 592.8L778.3 596.3L779.3 599.5L779.7 602.4L780.4 603.3L783.2 602.5L786.5 599.5L790.7 598.4L793.3 596.1L795.0 595.7L800.1 595.9L803.2 597.5L803.2 599.2L801.9 604.3L799.9 608.5L797.3 615.6L796.6 616.1L796.0 624.9L797.3 624.5L797.4 622.8L798.9 623.3L799.2 625.1L800.3 624.3L800.0 626.4L801.3 627.9L804.6 629.8L805.3 633.2L806.7 635.4L809.4 638.0L811.9 638.9L813.7 638.3L814.4 635.9L815.0 630.9L817.1 630.3L820.2 633.8L821.6 634.8L825.0 633.4L826.4 634.8L826.5 636.7L828.0 638.0L829.0 640.0L831.6 641.1L830.8 642.2L833.1 642.1L833.1 645.1L833.8 645.7L834.8 642.8L836.4 643.5L836.8 642.0L839.3 641.4L841.5 642.0L843.6 639.9L846.2 640.5L848.6 642.1L852.1 642.8L854.3 642.1L860.5 643.2L862.3 640.6L863.6 641.7L864.9 641.1L864.7 639.2L867.2 638.8L868.4 641.0L870.4 642.0L870.7 643.4L869.0 643.9L869.8 649.6L871.3 650.6L873.4 650.2L876.9 646.6L878.1 644.0L880.5 643.8L880.8 645.4L879.5 647.4L880.0 649.3L882.1 648.7L882.5 651.1L880.8 652.1L878.6 655.2L879.9 655.7L878.7 656.8L878.7 661.0L879.5 662.5L877.7 663.1L877.2 664.5L875.3 666.1L873.9 665.5L872.4 666.3L870.0 666.0L870.0 669.5L867.4 672.7L864.8 673.7L865.5 676.6L866.4 677.0L867.2 679.4L865.0 681.0L864.3 682.8L860.0 687.1L859.8 688.3L862.4 689.9L857.1 693.7L855.3 699.2L856.1 701.6L859.1 702.8L859.7 705.0L857.8 707.3L858.9 712.2L858.2 711.9L858.0 714.6L858.7 715.8L858.2 719.2L860.1 719.1L861.0 717.7L863.6 717.0L864.5 715.8L866.9 715.9L868.4 714.7L870.2 719.9L869.6 723.6L872.3 725.1L873.1 726.3L872.4 731.3L875.0 732.4L878.5 732.4L879.9 730.4L881.9 729.0L883.6 730.5L882.8 734.0L883.6 737.2L885.9 736.8L887.8 737.9L890.4 740.7L889.5 742.7L889.8 744.9L891.2 749.1L893.3 749.8L895.6 747.7L900.4 746.6L901.8 747.4L901.6 749.1L903.0 751.2L906.7 753.7L908.6 754.1L910.0 755.5L912.5 761.2L913.2 764.8L915.7 766.1L917.4 763.5L920.8 762.6L922.3 761.8L925.1 762.2L927.2 763.9L928.4 766.8L929.5 767.6L929.1 770.3L931.3 769.6L934.8 771.6L934.7 772.4L938.2 776.1L937.9 778.1L941.9 779.7L943.4 783.3L942.5 785.6L946.7 790.5L948.7 790.9L948.6 787.7L949.5 785.5L947.0 779.7L948.5 777.5L948.2 775.1L946.7 771.7L943.6 771.7L942.2 769.0L944.4 766.9L944.2 762.5L946.3 757.8L948.0 760.0L950.1 760.7L949.2 758.1L947.9 758.3L947.5 756.8L945.6 755.4L948.0 755.2L948.2 753.3L949.7 752.2L950.0 750.2L953.7 748.0L955.2 748.8L956.0 747.6L958.5 749.8L959.9 750.2L959.4 747.0L954.4 743.8L955.7 741.8L954.7 739.6L954.8 737.5L956.9 736.4L958.8 737.2L959.9 735.2L959.8 733.7L958.5 733.4L959.7 730.0L962.2 729.6L964.0 730.0L965.6 727.9L972.2 727.2L972.8 728.3L976.0 729.1L976.4 730.5L975.4 734.2L977.9 735.7L978.6 739.2L976.5 739.9L975.5 743.3L976.9 743.3L978.4 744.8L978.8 746.5L980.9 748.7L983.3 744.2L984.0 744.8L988.4 744.5L987.6 743.3L990.3 742.5L991.9 743.5L994.3 743.0L994.1 745.2L995.5 745.9L998.2 745.4L1001.4 742.9L1002.5 743.5L1005.0 742.9L1008.4 745.6L1008.5 747.7L1011.4 747.3L1015.1 750.1L1017.5 751.4L1020.8 748.4L1022.7 748.9L1024.7 746.3L1026.5 746.8L1028.4 744.3L1026.2 743.6L1024.8 741.9L1022.2 740.9L1021.1 739.4L1020.5 732.8L1021.2 730.9L1018.5 728.8L1020.4 727.0L1020.6 723.5L1021.7 722.8L1023.1 719.1L1026.1 716.4L1025.6 713.6L1026.8 711.2L1022.5 709.0L1022.8 707.9L1020.5 708.0L1019.5 710.5L1018.4 710.8L1013.7 708.2L1013.4 710.5L1010.4 711.3L1008.8 715.1L1006.0 716.9L1004.3 719.7L1001.0 718.3L999.3 719.5L996.0 718.6L995.1 714.6L995.3 712.5L998.1 711.7L997.9 710.4L1001.1 708.9L1002.9 707.5L1005.2 709.3L1006.9 708.9L1006.2 707.5L1007.0 706.5L1009.7 706.5L1011.4 703.1L1013.2 703.5L1011.4 700.0L1012.8 698.9L1015.2 699.9L1016.1 697.7L1018.6 697.1L1021.5 697.7L1026.6 700.4L1027.0 698.1L1028.3 696.7L1030.1 696.9L1029.5 695.5L1033.5 694.1L1036.4 694.9L1037.9 696.8L1037.9 700.3L1035.9 703.1L1038.7 707.2L1039.9 706.6L1040.6 703.8L1044.6 703.0L1046.1 700.8L1043.8 699.4L1044.5 698.1L1041.8 696.6L1043.4 695.0L1046.4 695.9L1048.7 698.2L1048.5 701.0L1049.2 706.1L1048.8 707.5L1050.6 708.1L1053.5 708.2L1055.8 709.8L1057.0 709.7L1057.3 711.4L1061.4 712.5L1064.2 712.5L1067.2 711.0L1067.4 708.8L1071.7 709.1L1071.9 706.2L1071.4 704.6L1069.6 703.4L1070.7 701.3L1069.8 699.0L1071.0 697.9L1071.6 695.4L1071.2 693.8L1071.6 689.4L1073.2 688.4L1074.9 689.0L1076.7 687.7L1077.5 685.6L1080.1 682.3L1080.5 678.3L1081.4 676.6L1084.3 675.5L1086.4 673.5L1087.9 670.4L1087.5 667.4L1086.5 666.0L1083.2 664.8L1083.5 663.6L1091.4 659.0L1093.8 657.2L1096.2 651.6L1095.6 648.1L1093.4 647.9L1091.3 646.9L1090.2 643.5L1090.8 642.7L1090.6 637.7L1092.3 639.3L1094.8 638.2L1099.9 638.6L1101.4 635.0L1101.6 632.6L1100.1 631.4L1098.4 627.9L1098.3 629.3L1095.8 629.2L1093.6 626.0L1094.4 624.5L1092.2 619.9L1094.1 619.4L1093.8 618.1L1091.0 616.9L1088.8 611.2L1091.2 606.3L1092.0 602.6L1095.2 599.6L1093.4 596.7L1092.4 596.8L1089.5 599.0L1089.3 601.4L1087.1 602.0L1085.6 601.6L1082.3 602.6L1080.5 603.9L1077.4 603.6L1074.2 606.1L1071.6 606.4L1070.8 603.9L1068.8 602.8L1069.1 601.3L1065.9 601.2L1064.4 600.0L1062.4 600.2L1060.4 596.5L1059.9 594.1L1060.9 591.7L1063.5 590.7L1064.6 586.3L1067.1 580.6L1068.2 576.5L1069.4 574.7L1075.3 570.8L1077.5 570.6L1078.7 568.2L1075.5 567.3L1075.8 565.5L1079.5 562.1L1078.9 557.3L1082.7 555.1L1083.5 553.7L1082.7 549.2L1081.2 548.0L1081.8 547.1L1079.5 547.1L1080.3 545.0L1079.8 543.8L1080.5 541.4L1079.4 540.6L1078.3 537.2L1075.9 535.1L1074.3 530.1L1070.7 532.6L1065.5 529.4L1062.6 524.2L1062.0 522.5L1063.6 522.0L1064.5 522.9L1068.1 521.9L1070.9 522.2L1074.3 523.5L1076.0 523.0L1077.4 521.3L1079.6 519.9L1078.8 516.9L1083.2 518.4L1084.4 517.9L1085.1 514.6L1088.5 511.6L1091.3 510.4L1096.9 510.6L1099.6 511.1L1100.0 513.6L1103.0 512.7L1102.1 511.1L1102.2 506.8L1100.5 502.7L1098.8 500.0L1098.8 498.5L1101.5 495.2L1101.0 490.3L1101.6 488.6L1097.6 486.8L1096.9 484.5L1094.8 484.7L1094.6 486.6L1091.8 488.8L1091.1 491.0L1088.3 491.1L1089.7 489.1L1088.6 488.0L1088.3 485.1L1090.0 483.7L1092.0 483.3L1094.4 481.5L1096.5 481.0L1098.1 479.6L1101.6 477.7L1103.8 478.6L1105.0 476.2L1108.7 474.6L1107.3 467.3L1105.6 469.2L1104.0 468.7L1104.3 465.9L1106.2 465.5L1106.3 461.8L1103.7 459.2L1103.5 457.1L1102.3 456.0L1102.5 452.8L1101.0 451.2L1102.4 450.3L1100.1 450.3L1098.9 449.0L1097.5 449.2L1096.9 451.3L1098.6 452.3L1097.0 453.9L1093.8 451.8L1091.4 450.9L1096.0 450.6L1096.2 448.7L1093.4 448.8L1092.3 448.1L1093.6 446.0L1092.0 445.7L1092.3 443.4L1093.9 442.1L1094.5 438.3L1091.9 438.6L1090.3 441.1L1089.0 441.5L1086.8 440.0L1084.6 434.6L1082.0 434.9L1082.2 433.5L1080.8 434.2L1080.8 436.6L1079.4 436.6L1078.3 434.3L1077.5 435.8L1074.9 434.8L1070.6 435.6L1070.8 437.5L1064.6 438.2L1061.5 439.8L1058.6 438.9L1057.5 435.3L1055.9 434.7L1054.3 435.6L1051.6 440.7L1046.9 446.7L1045.1 448.5L1043.3 447.5L1041.3 451.6L1039.7 450.5L1037.5 450.1L1035.6 451.8L1030.6 451.0L1032.0 446.5L1033.6 444.0L1035.7 443.1L1036.2 441.6L1034.3 440.5L1032.3 440.6L1029.9 441.9L1027.0 441.9L1024.7 444.2L1023.8 443.0L1022.4 445.4L1019.3 445.4L1018.8 444.3L1016.4 445.8L1015.9 447.6L1014.5 448.9L1011.4 450.0L1007.0 453.8L1002.9 455.7L1003.4 457.1L1004.7 457.2L1004.9 460.7L1002.3 462.1L999.6 462.5L999.6 458.6L998.5 459.3L999.1 460.7L996.1 461.1L993.4 463.8L991.3 464.4L992.3 463.1L992.1 461.2L990.6 458.4L988.2 458.2L986.3 455.1L986.6 453.1L985.8 452.2L984.1 453.2L979.4 449.1L977.4 448.3L980.0 445.3L983.5 447.1L986.7 445.3L988.1 445.8L989.1 442.2L991.4 442.3L992.3 443.8L993.8 442.6L993.8 440.9L993.4 438.8L990.5 437.2L988.7 434.9L988.7 432.4L986.7 430.7L985.7 428.2L979.5 426.4L979.0 425.1L980.0 422.9L983.2 422.0L982.5 420.8L983.6 418.7L985.4 418.5L986.2 412.7L988.7 410.9L990.2 405.1L989.3 402.3L986.8 399.7L986.2 398.0L986.8 396.3L989.8 396.1L988.6 394.2L990.1 393.3L991.7 393.5L992.8 394.9L993.0 397.8L996.0 397.6L997.7 394.1L998.9 393.6L1002.3 394.4L1003.7 393.0L1006.6 392.0L1014.3 393.0L1016.4 392.5L1017.0 389.4L1019.2 384.7L1018.9 383.1L1016.7 380.0L1014.2 378.6L1011.5 378.8L1010.7 376.4L1006.2 377.0L1004.7 375.6L1004.9 373.6L1008.3 370.2L1007.8 369.0L1004.0 368.2L1001.8 365.6L1000.1 365.7L996.6 370.2L994.5 370.2L992.5 369.1L988.8 368.4L985.4 368.5L985.8 366.4L984.0 366.4L982.3 367.5L984.6 371.2L983.8 371.9L982.2 370.7L978.9 370.0L977.5 370.6L974.9 370.0L971.8 370.3L972.2 373.7L969.6 373.4L969.5 371.0L967.9 369.8L963.3 364.8L960.7 364.3L956.3 366.9L952.7 366.4L948.9 364.1L947.3 363.7L945.3 364.7L943.8 366.6L942.0 372.1L940.1 373.3L937.4 371.7L934.6 371.8L932.6 374.3L930.2 379.8L929.0 383.6L925.6 382.7L924.7 385.3L923.4 385.9L920.5 383.5L917.8 383.2L916.3 382.2L914.1 382.5L911.5 385.7L907.9 387.7L902.3 391.4L899.1 395.1L896.4 396.9L893.7 396.3L889.7 397.6L886.9 397.0L881.1 393.5L878.7 394.0L876.6 395.4L874.2 400.6L873.3 404.9L871.9 407.9L869.8 408.8L866.8 406.4L865.4 403.6L863.6 401.6L860.5 402.0L855.3 400.6L852.3 402.1L848.7 402.1L841.9 403.2L841.1 405.9L841.7 409.1L843.1 411.3L846.7 412.3L847.9 414.5L846.8 418.3L844.7 420.0L841.9 420.6L837.3 422.7L835.2 422.9L834.9 423.8L836.2 425.9L832.8 427.2L827.8 426.5L827.6 427.8L824.8 430.4L821.6 430.0L821.0 430.5L821.3 433.7L821.5 436.1L820.8 436.9L817.5 437.0L815.6 435.2L815.5 432.6L810.0 433.6L811.1 431.3L814.6 429.0L812.7 428.6L812.3 427.1L810.7 428.3L805.6 428.0L799.9 427.4L800.2 425.1L803.4 424.0L802.0 422.3L797.6 422.3L794.6 420.7L791.0 420.3L786.8 418.9L783.7 419.1L783.0 422.4L781.2 424.3L783.1 425.2L784.6 424.0L787.3 427.3L785.8 428.2L786.8 431.5L789.3 434.9L790.2 438.2L786.5 444.8L785.0 446.5L785.5 450.3L782.4 449.3L780.4 451.5L778.9 454.8L779.2 458.8L783.7 467.4L783.1 469.7L778.7 472.8L777.5 472.7L774.9 478.1L772.3 481.8L773.9 484.6L776.0 485.8L776.6 487.3L778.4 487.5L780.0 490.3L779.6 492.8L778.1 494.3L780.6 496.0L784.2 494.6L786.2 494.8L786.6 493.4L788.1 494.1L787.4 491.3L787.9 490.1L793.3 492.3L796.4 494.8L796.6 496.0L794.7 495.9L795.2 497.7L798.2 498.7L800.4 498.2L801.2 502.3L800.1 504.3L797.5 505.3L797.9 506.1L795.2 509.0L793.8 509.0L792.6 512.3L791.0 512.1L788.7 515.4L789.3 517.7L787.3 519.8L788.3 522.1L788.7 527.4L789.4 531.3L791.8 533.0L793.0 534.9L793.9 538.5L796.3 541.7L797.2 544.0L795.6 546.6L791.8 547.4L784.1 546.8L782.3 545.5L780.4 541.3L779.2 540.1L776.1 539.2L774.1 539.7L774.2 542.0L772.8 544.6L770.2 543.2L770.2 539.2L768.5 540.5L766.4 540.6L764.8 543.4L763.4 543.7L761.6 546.7L758.9 546.6L757.4 547.5L757.4 549.8L755.6 550.8L753.6 549.7L753.2 548.3L752.0 548.6L751.5 551.7L748.6 551.7L748.3 548.6L749.4 545.9L746.3 545.6L745.4 546.8L743.4 546.9L743.6 548.4L742.3 548.1L742.5 550.9L740.8 549.7L737.5 550.5L738.3 553.2L734.9 553.5L734.2 552.5L731.3 551.2L730.0 552.4L727.2 550.8L726.1 552.3L726.6 553.7L724.1 555.0L723.8 557.7L725.0 560.2L728.3 560.5L730.4 562.0L730.2 563.3L726.3 567.8L722.7 569.7L723.1 571.3L721.0 572.0ZM828.9 432.9L830.6 432.1L831.7 433.4L833.5 434.5L833.5 435.6L830.9 436.1L830.6 435.3L829.3 434.6L828.9 432.9ZM1093.5 496.8L1096.1 495.8L1095.2 497.2L1093.5 496.8ZM1104.1 514.2L1107.2 516.2L1107.3 518.8L1108.4 517.8L1111.0 517.2L1112.7 515.8L1112.8 514.4L1115.8 510.5L1112.5 508.6L1113.0 511.5L1112.5 512.3L1111.3 513.0L1109.2 511.7L1109.8 514.1L1108.5 515.4L1105.1 513.6L1104.1 514.2Z"><title>黔东南苗族侗族自治州</title></path>
+<path class="region" id="qiannan" data-city="qiannan" fill-rule="evenodd" d="M533.4 653.2L535.5 652.7L535.4 651.9L534.0 651.0L533.4 653.2ZM536.0 651.1L537.3 652.1L537.4 653.1L540.7 651.1L540.0 652.5L541.6 654.2L542.4 652.9L544.5 653.5L546.9 656.7L549.1 656.8L548.7 658.9L550.7 659.2L550.7 661.4L549.8 663.5L547.5 663.6L546.3 664.4L546.0 666.8L546.7 669.2L544.5 669.3L544.7 672.1L547.9 673.0L548.2 674.1L546.0 677.1L545.6 679.8L544.3 680.2L544.0 684.5L541.9 687.7L538.8 689.8L539.4 693.0L539.0 696.5L539.9 697.0L541.1 701.3L541.6 706.7L540.9 709.8L536.9 712.4L537.0 714.8L539.4 715.6L543.5 712.2L546.0 710.6L550.1 709.8L550.6 710.5L549.2 713.0L548.9 715.8L549.6 718.4L553.1 720.6L556.3 721.3L559.7 723.3L563.9 724.7L566.1 724.7L568.0 723.9L570.5 720.0L572.1 719.5L576.1 721.8L579.4 724.9L581.1 725.5L580.7 727.9L577.9 734.2L572.2 740.8L571.5 742.2L572.1 746.0L571.8 748.2L568.7 754.4L566.7 754.2L565.4 756.3L565.0 760.3L566.4 760.5L565.1 762.4L567.6 762.9L569.1 765.5L569.1 767.2L567.3 769.7L565.0 769.6L564.3 773.0L566.0 772.1L570.0 775.1L571.1 779.0L569.0 780.4L569.6 782.8L569.1 785.2L569.8 787.4L573.2 788.0L575.5 787.8L576.9 788.9L580.1 794.2L581.1 799.3L582.3 802.8L582.5 806.2L584.1 808.1L582.4 811.3L577.3 814.2L575.7 816.1L573.7 816.3L574.7 818.5L576.0 819.4L576.7 818.0L579.3 819.7L579.5 820.9L582.6 824.1L585.3 828.0L586.0 830.4L587.4 831.2L588.3 832.9L587.9 835.4L586.2 838.2L586.9 838.8L588.3 836.3L591.8 834.3L596.6 834.2L598.6 833.4L599.7 830.1L602.6 827.9L605.2 826.9L607.2 824.3L606.9 820.0L607.9 818.5L611.8 817.4L615.9 815.7L618.3 816.3L621.3 819.1L622.9 819.0L628.5 815.0L629.8 815.3L632.5 817.3L634.3 817.4L640.9 815.7L643.7 814.2L649.8 815.2L651.8 812.8L651.8 809.3L652.5 805.6L654.0 803.4L657.5 802.0L661.3 802.8L664.9 805.4L668.3 804.1L668.7 803.2L666.9 801.0L667.5 799.5L671.4 797.2L670.7 794.3L671.3 793.3L670.3 790.9L671.5 783.8L670.9 781.8L666.8 780.9L665.5 778.1L665.5 775.4L664.6 771.8L663.5 771.3L663.7 768.1L662.8 765.9L665.9 763.8L668.4 764.9L669.7 761.1L670.3 757.8L672.3 754.3L675.9 753.2L678.6 753.1L681.1 751.6L681.9 749.7L680.1 745.5L680.1 742.3L685.1 740.4L690.1 741.3L696.7 740.3L697.6 739.5L700.9 738.7L701.2 736.3L703.4 733.8L705.4 732.8L708.4 733.6L709.6 737.4L708.6 741.3L709.9 743.9L714.4 745.5L720.0 749.9L722.0 753.8L723.0 752.9L725.6 754.9L724.5 755.1L724.3 756.8L725.8 759.0L726.3 764.1L725.0 764.9L725.1 766.4L723.2 767.4L722.1 766.7L722.2 771.4L723.2 772.6L728.3 772.4L729.9 774.0L731.8 774.1L732.2 772.4L733.7 770.8L735.5 771.1L738.3 774.3L741.4 774.5L741.9 776.2L740.1 778.4L739.3 780.8L739.4 783.3L742.8 789.8L743.5 794.5L746.3 794.8L750.1 792.3L751.9 792.4L753.3 796.9L749.9 805.5L750.7 806.7L750.3 809.1L751.5 809.6L755.8 809.7L755.8 808.3L757.3 808.5L758.2 810.3L758.8 807.6L762.2 807.0L762.5 805.0L764.4 804.1L765.2 802.7L769.4 800.9L770.7 802.3L772.2 801.9L771.2 799.6L773.2 801.1L773.8 799.0L774.8 798.6L774.7 796.9L777.8 790.5L779.7 789.6L782.5 789.3L784.1 791.0L782.3 793.7L782.9 800.3L784.3 803.1L787.8 806.3L788.8 807.9L788.5 812.1L789.6 812.9L791.3 811.1L796.7 804.0L798.6 803.8L800.2 806.1L799.2 811.7L799.8 813.9L803.7 817.4L804.9 820.5L803.0 824.3L800.3 826.3L801.3 827.6L803.0 826.2L805.7 827.9L807.9 826.2L810.0 825.4L813.9 827.9L818.4 825.3L819.1 823.0L823.5 822.4L823.6 821.6L826.5 820.1L828.8 820.2L832.6 816.7L835.8 816.0L839.2 814.3L841.4 812.4L842.9 812.6L850.3 811.8L855.0 812.9L860.9 809.7L862.0 805.7L864.1 805.1L864.3 800.2L865.8 798.3L864.7 796.6L864.5 792.8L866.8 790.4L867.3 787.7L864.8 785.4L864.6 784.1L867.3 782.1L867.8 777.4L865.7 774.9L867.6 774.1L869.5 774.7L872.5 774.7L874.4 772.1L873.1 770.5L873.9 769.5L870.5 767.0L869.5 767.8L868.2 765.6L869.1 764.5L874.2 761.7L876.0 763.1L879.2 763.5L880.0 765.9L880.0 767.9L884.5 767.2L884.5 765.7L881.7 763.6L882.5 761.2L886.0 758.9L889.5 757.7L892.6 753.6L893.7 750.7L893.3 749.8L891.2 749.1L889.8 744.9L889.5 742.7L890.4 740.7L887.8 737.9L885.9 736.8L883.6 737.2L882.8 734.0L883.6 730.5L881.9 729.0L879.9 730.4L878.5 732.4L875.0 732.4L872.4 731.3L873.1 726.3L872.3 725.1L869.6 723.6L870.2 719.9L868.4 714.7L866.9 715.9L864.5 715.8L863.6 717.0L861.0 717.7L860.1 719.1L858.2 719.2L858.7 715.8L858.0 714.6L858.2 711.9L858.9 712.2L857.8 707.3L859.7 705.0L859.1 702.8L856.1 701.6L855.3 699.2L857.1 693.7L862.4 689.9L859.8 688.3L860.0 687.1L864.3 682.8L865.0 681.0L867.2 679.4L866.4 677.0L865.5 676.6L864.8 673.7L867.4 672.7L870.0 669.5L870.0 666.0L872.4 666.3L873.9 665.5L875.3 666.1L877.2 664.5L877.7 663.1L879.5 662.5L878.7 661.0L878.7 656.8L879.9 655.7L878.6 655.2L880.8 652.1L882.5 651.1L882.1 648.7L880.0 649.3L879.5 647.4L880.8 645.4L880.5 643.8L878.1 644.0L876.9 646.6L873.4 650.2L871.3 650.6L869.8 649.6L869.0 643.9L870.7 643.4L870.4 642.0L868.4 641.0L867.2 638.8L864.7 639.2L864.9 641.1L863.6 641.7L862.3 640.6L860.5 643.2L854.3 642.1L852.1 642.8L848.6 642.1L846.2 640.5L843.6 639.9L841.5 642.0L839.3 641.4L836.8 642.0L836.4 643.5L834.8 642.8L833.8 645.7L833.1 645.1L833.1 642.1L830.8 642.2L831.6 641.1L829.0 640.0L828.0 638.0L826.5 636.7L826.4 634.8L825.0 633.4L821.6 634.8L820.2 633.8L817.1 630.3L815.0 630.9L814.4 635.9L813.7 638.3L811.9 638.9L809.4 638.0L806.7 635.4L805.3 633.2L804.6 629.8L801.3 627.9L800.0 626.4L800.3 624.3L799.2 625.1L798.9 623.3L797.4 622.8L797.3 624.5L796.0 624.9L796.6 616.1L797.3 615.6L799.9 608.5L801.9 604.3L803.2 599.2L803.2 597.5L800.1 595.9L795.0 595.7L793.3 596.1L790.7 598.4L786.5 599.5L783.2 602.5L780.4 603.3L779.7 602.4L779.3 599.5L778.3 596.3L776.4 592.8L775.0 591.5L770.6 589.1L770.2 587.5L765.4 586.4L762.6 587.7L760.9 589.9L759.2 587.1L759.3 583.6L758.2 577.8L756.1 576.4L749.2 578.5L746.1 579.1L743.1 583.5L740.2 584.4L735.7 583.5L732.5 580.8L727.5 579.0L723.4 574.3L721.8 574.5L721.0 572.0L723.1 571.3L722.7 569.7L726.3 567.8L730.2 563.3L730.4 562.0L728.3 560.5L725.0 560.2L723.8 557.7L724.1 555.0L726.6 553.7L726.1 552.3L727.2 550.8L730.0 552.4L731.3 551.2L734.2 552.5L734.9 553.5L738.3 553.2L737.5 550.5L740.8 549.7L742.5 550.9L742.3 548.1L743.6 548.4L743.4 546.9L745.4 546.8L746.3 545.6L749.4 545.9L748.3 548.6L748.6 551.7L751.5 551.7L752.0 548.6L753.2 548.3L753.6 549.7L755.6 550.8L757.4 549.8L757.4 547.5L758.9 546.6L761.6 546.7L763.4 543.7L764.8 543.4L766.4 540.6L768.5 540.5L770.2 539.2L770.2 543.2L772.8 544.6L774.2 542.0L774.1 539.7L776.1 539.2L779.2 540.1L780.4 541.3L782.3 545.5L784.1 546.8L791.8 547.4L795.6 546.6L797.2 544.0L796.3 541.7L793.9 538.5L793.0 534.9L791.8 533.0L789.4 531.3L788.7 527.4L788.3 522.1L787.3 519.8L789.3 517.7L788.7 515.4L791.0 512.1L792.6 512.3L793.8 509.0L795.2 509.0L797.9 506.1L797.5 505.3L800.1 504.3L801.2 502.3L800.4 498.2L798.2 498.7L795.2 497.7L794.7 495.9L796.6 496.0L796.4 494.8L793.3 492.3L787.9 490.1L787.4 491.3L788.1 494.1L786.6 493.4L786.2 494.8L784.2 494.6L780.6 496.0L778.1 494.3L779.6 492.8L780.0 490.3L778.4 487.5L776.6 487.3L776.0 485.8L773.9 484.6L772.3 481.8L774.9 478.1L777.5 472.7L778.7 472.8L783.1 469.7L783.7 467.4L779.2 458.8L778.9 454.8L780.4 451.5L782.4 449.3L785.5 450.3L785.0 446.5L786.5 444.8L790.2 438.2L789.3 434.9L786.8 431.5L785.8 428.2L787.3 427.3L784.6 424.0L783.1 425.2L781.2 424.3L783.0 422.4L783.7 419.1L780.9 418.2L780.3 416.5L781.3 415.4L782.0 412.8L779.6 412.8L775.5 414.5L772.6 412.7L771.1 412.8L764.8 414.6L763.7 415.5L765.8 418.7L766.5 420.8L764.3 422.5L762.4 422.7L760.4 421.0L758.4 417.2L757.5 418.5L759.5 422.2L759.3 424.2L757.0 425.1L755.1 422.6L753.3 421.3L753.7 419.9L751.1 417.8L748.4 418.0L748.8 415.9L747.9 412.6L749.0 410.9L750.8 410.2L751.1 406.9L755.8 403.5L755.4 397.0L754.8 394.1L753.6 392.6L747.9 393.3L746.8 393.7L743.8 392.4L741.2 398.2L739.4 398.1L739.4 396.1L738.2 394.2L735.6 394.5L733.7 393.6L733.8 389.5L737.9 386.0L737.7 383.7L735.3 381.3L733.1 380.2L733.8 378.9L730.2 378.5L730.9 374.5L729.6 374.2L727.3 375.6L722.2 375.1L718.7 374.1L716.4 371.9L715.0 372.4L715.3 376.4L714.9 379.7L713.8 381.7L711.1 384.1L711.8 386.5L710.0 387.1L705.1 392.7L703.6 395.7L704.3 398.8L703.9 403.0L701.8 405.9L698.3 409.5L697.0 413.5L693.6 415.0L692.8 417.0L695.8 419.1L702.1 417.4L709.8 417.8L709.4 419.4L714.2 422.6L713.5 429.5L710.8 431.5L706.1 432.3L701.5 434.0L700.1 436.2L702.0 440.5L701.9 442.1L699.0 446.4L699.0 450.7L697.7 456.4L697.8 459.4L702.1 459.2L703.1 462.7L709.6 465.0L711.0 470.3L712.1 471.4L715.0 483.1L715.8 484.5L717.1 490.6L716.7 494.3L715.5 495.0L714.8 502.3L712.9 504.4L711.1 502.5L706.3 500.6L703.0 501.7L698.7 499.2L693.8 499.4L691.5 499.0L688.0 500.2L684.3 502.3L681.9 502.4L680.0 505.3L676.3 508.9L673.8 509.1L671.8 511.6L670.1 511.1L668.2 512.5L665.9 512.1L663.6 514.5L663.2 516.2L665.9 517.1L663.1 518.0L663.7 520.9L664.4 520.6L664.3 524.1L660.7 525.2L660.2 530.7L661.7 529.9L662.5 532.4L658.6 532.4L654.8 534.4L654.1 533.3L651.2 534.1L650.8 535.3L648.9 535.3L647.2 537.1L649.0 538.3L651.3 538.1L653.8 539.0L654.6 542.2L653.0 543.7L650.7 544.4L648.4 546.1L643.7 546.6L641.7 547.9L640.4 550.0L641.5 552.6L643.5 553.1L641.3 555.4L642.1 557.5L641.1 559.5L638.5 560.7L636.0 562.7L635.5 564.6L636.2 566.1L639.7 568.6L639.6 569.9L636.8 570.9L637.9 573.5L636.9 574.3L632.8 574.3L632.0 575.0L627.2 581.7L630.9 585.1L633.1 585.1L637.0 582.5L640.4 582.7L640.6 584.1L638.8 586.3L639.1 590.1L637.6 591.6L631.7 595.3L632.0 596.9L639.7 598.0L641.7 598.6L643.4 596.6L647.4 596.7L647.6 599.0L646.4 599.8L647.2 601.8L648.9 602.4L649.4 604.8L646.9 605.9L644.6 610.3L644.9 611.8L648.8 613.2L649.6 614.1L649.4 616.1L646.9 617.0L646.0 619.6L644.6 621.3L640.8 621.9L639.2 620.8L637.6 617.8L634.2 614.2L633.9 608.2L632.7 607.4L633.7 605.4L631.3 605.6L629.6 606.9L626.5 606.2L626.2 603.1L624.6 601.7L621.3 603.9L618.1 601.8L615.3 601.0L614.1 601.5L608.6 605.6L606.6 604.5L605.2 605.2L606.2 610.3L605.3 612.0L602.7 612.8L601.3 612.3L599.4 613.2L598.7 614.9L595.9 613.6L594.8 613.9L594.6 612.3L588.7 613.7L587.6 612.8L585.2 614.8L583.1 614.0L585.7 611.2L585.2 609.3L583.1 610.1L583.2 607.7L580.6 606.7L570.0 605.1L565.3 603.8L562.6 602.5L559.2 602.9L559.0 608.3L557.1 612.7L555.0 614.4L551.8 614.4L549.6 611.6L548.2 608.5L545.2 609.8L544.6 610.9L541.2 610.5L538.8 614.0L540.1 614.4L544.0 614.3L548.5 618.8L547.1 618.9L545.9 620.3L545.8 624.1L544.3 629.6L541.4 631.0L541.1 632.3L544.5 632.5L546.4 635.2L546.3 637.6L543.3 640.0L542.1 639.5L541.1 637.6L539.2 639.4L538.1 647.4L536.0 651.1Z"><title>黔南布依族苗族自治州</title></path>
+<text x="619.3" y="495.2" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">贵阳</text>
+<text x="307.1" y="632.6" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">六盘水</text>
+<text x="684.4" y="238.8" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">遵义</text>
+<text x="488.8" y="658.6" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">安顺</text>
+<text x="419.5" y="442.4" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">毕节</text>
+<text x="935.1" y="277.1" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">铜仁</text>
+<text x="405.2" y="799.4" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">黔西南</text>
+<text x="937.5" y="560.0" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">黔东南</text>
+<text x="712.8" y="654.5" font-size="17" font-weight="bold" fill="#4a3527" text-anchor="middle" dominant-baseline="middle" pointer-events="none">黔南</text>
+</svg>
+
+            <div class="map-tip">
+
+                <i class="fas fa-mouse-pointer"></i> 点击地图上任意地州市 → 高亮并自动滚动到美食介绍
+
+            </div>
+
+        </div>
+
+        <div class="food-intro-area" id="foodIntroArea">
+
+            <div class="food-intro-header">
+
+                <h3><i class="fas fa-utensils"></i> 贵州美食 · 九地风味</h3>
+
+            </div>
+
+            <div class="food-intro-content" id="foodIntroContent">
+
+                <div class="default-message">
+
+                    <i class="fas fa-map-marked-alt"></i>
+
+                    <p>👈 点击上方地图任意地区</p>
+
+                    <p style="font-size: 0.9rem; margin-top: 8px;">即可查看当地特色美食详情</p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ========== 【新增】联系我们完整板块 ========== -->
+        <div class="contact-section" id="contactSection">
+            <div class="contact-header">
+                <h3><i class="fas fa-envelope"></i> 联系我们</h3>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h4>项目地址</h4>
+                            <p>贵州省贵阳市 · 黔味人间美食文化工作室</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h4>联系电话</h4>
+                            <p>0851-8888-XXXX</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h4>电子邮箱</h4>
+                            <p>contact@qianweirenjian.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h4>工作时间</h4>
+                            <p>周一至周日 09:00 - 18:00</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <i class="fab fa-weixin"></i>
+                        <div>
+                            <h4>官方微信</h4>
+                            <p>黔味人间美食地图</p>
+                        </div>
+                    </div>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="您的姓名" required>
+                    <input type="email" placeholder="联系邮箱" required>
+                    <input type="text" placeholder="联系电话">
+                    <textarea placeholder="请输入您的留言内容..." required></textarea>
+                    <button type="submit">
+                        <i class="fas fa-paper-plane"></i> 提交留言
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="footer">
+
+            <div class="ai-badge">
+
+                <i class="fas fa-code"></i> 黔味人间 · 贵州美食地图
+
+            </div>
+
+            <div>依据贵州省九地州市行政区划 · 点击地图查看美食介绍</div>
+
+        </div>
+
+    </div>
+
+    <button class="publish-fab" id="publishFab" type="button">
+        <i class="fas fa-plus"></i> 发布推荐
+    </button>
+
+    <div class="publish-modal" id="publishModal" aria-hidden="true">
+        <div class="publish-dialog">
+            <div class="publish-dialog-head">
+                <h3><i class="fas fa-utensils"></i> 发布美食推荐</h3>
+                <button class="publish-close" id="publishClose" type="button" aria-label="关闭">×</button>
+            </div>
+            <form id="publishForm">
+                <label class="publish-field">
+                    <span>菜名</span>
+                    <input id="dishName" maxlength="20" placeholder="例如：肠旺面" required>
+                </label>
+                <label class="publish-field">
+                    <span>所属城市</span>
+                    <select id="dishCity">
+                        <option value="guiyang">贵阳</option>
+                        <option value="zunyi">遵义</option>
+                        <option value="tongren">铜仁</option>
+                        <option value="bijie">毕节</option>
+                        <option value="liupanshui">六盘水</option>
+                        <option value="anshun">安顺</option>
+                        <option value="qiandongnan">黔东南</option>
+                        <option value="qiannan">黔南</option>
+                        <option value="qianxinan">黔西南</option>
+                    </select>
+                </label>
+                <label class="publish-field">
+                    <span>描述</span>
+                    <textarea id="dishDesc" rows="3" maxlength="120" placeholder="口味、推荐理由、在哪里能吃到" required></textarea>
+                </label>
+                <label class="publish-field">
+                    <span>图片（可选，会自动压缩）</span>
+                    <input id="dishImg" type="file" accept="image/*">
+                </label>
+                <img id="dishPreview" class="publish-preview" alt="预览" hidden>
+                <p class="publish-error" id="publishError"></p>
+                <div class="publish-actions">
+                    <button type="button" class="publish-cancel" id="publishCancel">取消</button>
+                    <button type="submit" class="publish-submit">发布</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+
+        // 所有美食数据 —— 图片和网页在同一个文件夹，直接写文件名
+
+        const foodData = {
+
+            guiyang: { name: "贵阳市", icon: "fas fa-city", dishes: [
+
+                { name: "肠旺面", tag: "红油脆哨", desc: "血旺嫩滑，肥肠软糯，红油透亮。贵阳人早餐的灵魂，面条劲道，哨子酥脆。", img: "changwangmian.jpg" },
+
+                { name: "辣子鸡", tag: "糍粑辣椒", desc: "选用本地土鸡，搭配糍粑辣椒炒制，鸡肉软糯香辣，辣而不猛，是贵阳人家常硬菜代表。", img: "lazij.jpg" },
+
+                { name: "豆腐圆子", tag: "外酥里嫩", desc: "豆腐捏成圆子油炸至金黄，外酥里嫩，搭配折耳根辣椒蘸水，一口爆汁。", img: "doufuyuanzi.jpg" },
+
+                { name: "丝娃娃", tag: "素春卷", desc: "薄如纸张的米皮包裹十余种素菜，蘸酸辣汤汁食用，清爽开胃。", img: "siwawa.png" },
+
+                { name: "恋爱豆腐果", tag: "烤豆腐", desc: "烤至金黄的豆腐剖开填入折耳根辣椒，外焦里嫩，香辣十足。", img: "liangai.jpg" }
+
+            ], extra: "但家香酥鸭、糕粑稀饭、花溪牛肉粉也是贵阳街头必吃美味。" },
+
+            zunyi: { name: "遵义市", icon: "fas fa-landmark", dishes: [
+
+                { name: "遵义羊肉粉", tag: "鲜羊熬汤", desc: "黑山羊骨长时间熬煮，汤色奶白鲜香，米粉爽滑，配蒜水与糊辣椒，冬日暖身佳品。", img: "yangroufen.jpg" },
+
+                { name: "豆花面", tag: "蘸水吃法", desc: "嫩豆花铺在宽面上，搭配肉末、辣椒、花生碎调制蘸水，口感层次丰富。", img: "douhuamian.jpg" },
+
+                { name: "遵义鸡蛋糕", tag: "百年糕点", desc: "传统老式糕点，外皮酥脆内里绵软，蛋香浓郁，是几代遵义人的童年味道。", img: "dangaogao.jpg" },
+
+                { name: "乌江豆腐鱼", tag: "黔北名菜", desc: "乌江活鱼搭配嫩豆腐同煮，鱼肉细嫩、豆腐入味，麻辣鲜香一锅尽享。", img: "yuwuyu.jpg" }
+
+            ], extra: "赤水竹筒腊肉、习水豆腐皮、茅台酒香腊肉都是黔北特色。" },
+
+            tongren: { name: "铜仁市", icon: "fas fa-water", dishes: [
+
+                { name: "铜仁锅巴粉", tag: "绿豆原料", desc: "绿豆与大米磨浆烙制，自带锅巴焦香，口感柔韧，酸汤煮食风味绝佳。", img: "guobafen.jpg" },
+
+                { name: "江口米豆腐", tag: "夏日小吃", desc: "碱水制成米糕凉拌，配上折耳根、糊辣椒、酸萝卜，酸辣解腻，夏日必备。", img: "midoufu.jpg" },
+
+                { name: "乌江鱼", tag: "江河鲜货", desc: "乌江野生鲜鱼烹制，肉质细嫩无土腥味，酸汤或麻辣做法都鲜香四溢。", img: "yuwuyu.jpg" },
+
+                { name: "梵净山牛干巴", tag: "山地风味", desc: "梵净山黄牛肉腌制风干，手撕食用，越嚼越香，是当地特色肉食。", img: "niuganba.jpg" }
+
+            ], extra: "思南花甜粑、印江米豆腐、石阡绿豆粉都是铜仁地道风味。" },
+
+            bijie: { name: "毕节市", icon: "fas fa-mountain-city", dishes: [
+
+                { name: "织金荞凉粉", tag: "荞麦杂粮", desc: "荞麦制作凉粉口感爽滑，搭配腐乳、脆哨、红油辣椒，酸辣开胃，地方特色十足。", img: "qiaomian.jpg" },
+
+                { name: "威宁火腿", tag: "高原腌腊", desc: "乌蒙山黑猪后腿古法风干腌制，咸香紧实，蒸食炒菜皆回味悠长。", img: "weininghuotui.jpg" },
+
+                { name: "大方手撕豆腐", tag: "夜市王者", desc: "炭火烤至表皮鼓起焦黄，手撕蘸辣椒面，外焦里嫩，越吃越香。", img: "shoufudoufu.jpg" },
+
+                { name: "黔西黄粑", tag: "传统蒸糕", desc: "糯米搭配黄豆蒸制而成，色泽金黄软糯，清甜不腻，可煎可蒸。", img: "huangba.jpg" }
+
+            ], extra: "毕节汤圆、织金烙锅、金沙羊肉粉都是传统手工小吃。" },
+
+            liupanshui: { name: "六盘水市", icon: "fas fa-snowflake", dishes: [
+
+                { name: "水城羊肉粉", tag: "凉都招牌", desc: "黑山羊浓汤打底，重花椒提味，汤底醇厚辛辣，阴冷天气吃上一碗全身暖和。", img: "shuichengroufen.jpg" },
+
+                { name: "水城烙锅", tag: "围炉聚餐", desc: "铁锅现场现烤洋芋、小肠、牛肉等食材，蘸五香辣椒面，烟火气满满。", img: "shuichengluoguo.jpg" },
+
+                { name: "盘州火腿", tag: "云贵名腿", desc: "盘州（原盘县）高原低温腌制发酵，肉质红润，切片即食醇香不腻。", img: "panxianhuotui.jpg" },
+
+                { name: "郎岱凉粉", tag: "酸辣开胃", desc: "六枝郎岱镇特色豌豆凉粉，搭配酸萝卜与红油，清凉解暑。", img: "langdailiangfen.jpg" }
+
+            ], extra: "妥乐白果炖鸡、茨冲鸡火锅也是当地特色佳肴。" },
+
+            anshun: { name: "安顺市", icon: "fas fa-waterfall", dishes: [
+
+                { name: "安顺裹卷", tag: "一口小吃", desc: "薄米皮包裹豆芽、酸萝卜、肉丝与辣酱，清爽酸辣，便携又美味。", img: "guojuan.jpg" },
+
+                { name: "破酥包", tag: "千层面皮", desc: "面皮层层起酥，内馅肉馅鲜香，咬开酥皮簌簌掉落，风味独特。", img: "posubao.jpg" },
+
+                { name: "镇宁波波糖", tag: "伴手礼", desc: "手工拉扯制成千层麦芽糖，酥脆香甜不粘牙，是贵州老牌特产。", img: "bobotang.jpg" },
+
+                { name: "花江狗肉", tag: "黔中硬菜", desc: "花江镇特色菜品，带皮狗肉炖煮，肉质紧实，搭配薄荷辣椒水食用。", img: "huajianggou.jpg" }
+
+            ], extra: "油炸鸡蛋糕、安顺小锅凉粉、关岭断桥青椒鱼也是经典美味。" },
+
+            qiandongnan: { name: "黔东南自治州", icon: "fas fa-tribe", dishes: [
+
+                { name: "苗家酸汤鱼", tag: "发酵酸汤", desc: "番茄与米汤自然发酵制成红酸汤，炖煮稻田鱼，酸香开胃，享誉全国。", img: "suantangyu.jpg" },
+
+                { name: "五色糯米饭", tag: "植物染色", desc: "天然花草浸染糯米，色彩缤纷软糯清香，是少数民族节庆主食。", img: "wuse_nuomifan.jpg" },
+
+                { name: "天柱血浆鸭", tag: "鸭血爆炒", desc: "鸭血裹住鸭肉大火爆炒，色泽红亮油润，酱香浓郁，下饭一绝。", img: "tianzhuyaya.jpg" },
+
+                { name: "牛瘪火锅", tag: "百草汤", desc: "侗族特色美食，以牛肠胃汁液熬制汤底，微苦回甘，有助消化。", img: "niubiehuoguo.jpg" }
+
+            ], extra: "侗家腌肉、苗家米酒、镇远道菜都是村寨特色风味。" },
+
+            qiannan: { name: "黔南自治州", icon: "fas fa-mountains", dishes: [
+
+                { name: "独山盐酸菜", tag: "三大腌菜", desc: "国内知名腌菜，酸脆解腻，炒菜、拌饭、煮汤都十分百搭。", img: "dushan_yan suancai.jpg" },
+
+                { name: "荔波酸汤牛肉", tag: "鲜切涮煮", desc: "黄牛肉现切，搭配秘制酸汤涮煮，肉质鲜嫩低脂，酸辣爽口。", img: "suantangniurou.jpg" },
+
+                { name: "龙里辣子鸡", tag: "干香麻辣", desc: "干辣椒爆炒土鸡块，麻辣干香，越嚼越有滋味。", img: "longli_laji.jpg" },
+
+                { name: "惠水马肉", tag: "干锅马肉", desc: "惠水特色干锅马肉，肉质紧实，是黔南独有的风味美食。", img: "huishuima_rou.jpg" }
+
+            ], extra: "瓮安松花皮蛋、长顺绿壳鸡蛋都是地道乡土风味。" },
+
+            qianxinan: { name: "黔西南自治州", icon: "fas fa-sun", dishes: [
+
+                { name: "兴义刷把头", tag: "象形点心", desc: "外形酷似毛笔头，笋丁鲜肉馅蒸制，淋红油蘸水食用，鲜香十足。", img: "xingyi_shuabafa.jpg" },
+
+                { name: "贞丰糯米饭", tag: "早餐顶流", desc: "猪油拌匀糯米，搭配脆哨、卤肉、花生，油润咸香，当地人气早餐。", img: "zhenfeng_nuomifan.jpg" },
+
+                { name: "安龙饵块粑", tag: "晚米年糕", desc: "晚米捶打制成，可炒可煮可煎，搭配腊肉鸡蛋食用最为家常。", img: "anlong_erkouba.jpg" },
+
+                { name: "兴仁豆沙粑", tag: "油炸粑粑", desc: "糯米包裹豆沙油炸，外皮酥脆内里香甜，甜而不腻。", img: "xingren_doushabafa.jpg" }
+
+            ], extra: "鸡肉汤圆、三合汤、望谟板栗粽都是少数民族传统美食。" }
+
+        };
+
+        const regions = document.querySelectorAll('.region');
+
+        const foodIntroArea = document.getElementById('foodIntroArea');
+
+        const foodIntroContent = document.getElementById('foodIntroContent');
+
+        function removeActiveHighlight() {
+
+            regions.forEach(r => r.classList.remove('active-region'));
+
+        }
+
+        function renderFoodIntro(cityId) {
+
+            const data = foodData[cityId];
+
+            if (!data) return;
+
+            const localDishes = getLocalDishes().filter(d => d.city === cityId);
+
+            const dishes = [...localDishes, ...data.dishes];
+
+            let dishesHtml = '';
+
+            dishes.forEach(dish => {
+
+                dishesHtml += `
+
+                    <div class="dish-detail-item">
+
+                          <img class="dish-detail-img" src="${escapeHtml(dish.img)}" alt="${escapeHtml(dish.name)}">
+
+                            <div class="dish-detail-icon"><i class="fas fa-utensil-spoon"></i></div>
+
+                            <div class="dish-detail-info">
+
+                            <h4>${escapeHtml(dish.name)}<span>${escapeHtml(dish.tag)}</span></h4>
+
+                            <p>${escapeHtml(dish.desc)}</p>
+
+                            ${String(dish.id || '').startsWith('local-') ? `<button type="button" class="dish-delete" data-id="${escapeHtml(dish.id)}">删除这条推荐</button>` : ''}
+
+                            </div>
+
+                    </div>
+
+                `;
+
+            });
+
+            foodIntroContent.innerHTML = `
+
+                <div class="food-intro-header">
+
+                    <h3><i class="${data.icon}"></i> ${data.name} · 地道美食</h3>
+
+                </div>
+
+                <div class="food-intro-content">${dishesHtml}</div>
+
+                <div class="food-intro-footer"><i class="fas fa-pepper-hot"></i> 更多推荐：${data.extra}</div>
+
+            `;
+
+        }
+
+        // 地图点击事件
+
+        regions.forEach(region => {
+
+            region.addEventListener('click', (e) => {
+
+                e.stopPropagation();
+
+                const cityId = region.getAttribute('data-city');
+
+                if (!cityId) return;
+
+                removeActiveHighlight();
+
+                region.classList.add('active-region');
+
+                renderFoodIntro(cityId);
+
+                foodIntroArea.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+            });
+
+        });
+
+        // 导航按钮
+
+        document.getElementById('navHome').onclick = () => {
+
+            document.getElementById('homeSection').scrollIntoView({ behavior: 'smooth' });
+
+        };
+
+        document.getElementById('navMap').onclick = () => {
+
+            document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth' });
+
+        };
+        // 【新增】联系我们导航点击事件
+        document.getElementById('navContact').onclick = () => {
+            document.getElementById('contactSection').scrollIntoView({ behavior: 'smooth' });
+        };
+
+        document.getElementById('exploreBtn').onclick = () => {
+
+            document.getElementById('mapSection').scrollIntoView({ behavior: 'smooth' });
+
+        };
+
+        // 默认加载贵阳美食
+
+        const defaultRegion = document.querySelector('#guiyang');
+
+        if (defaultRegion) {
+
+            defaultRegion.classList.add('active-region');
+
+            renderFoodIntro('guiyang');
+
+        }
+
+        // 视频声音开关（浏览器禁止带声音自动播放，需用户点击一次）
+        const heroVideo = document.querySelector('.video-banner video');
+        const soundToggle = document.getElementById('soundToggle');
+
+        if (heroVideo && soundToggle) {
+
+            soundToggle.addEventListener('click', () => {
+
+                heroVideo.muted = !heroVideo.muted;
+
+                if (!heroVideo.muted) {
+
+                    heroVideo.play().catch(() => {});
+
+                }
+
+                soundToggle.innerHTML = heroVideo.muted
+                    ? '<i class="fas fa-volume-mute"></i> 开启声音'
+                    : '<i class="fas fa-volume-up"></i> 关闭声音';
+
+            });
+
+        }
+
+        // 联系表单：阻止页面刷新，给出提交反馈（纯前端演示）
+        const contactForm = document.querySelector('.contact-form');
+
+        if (contactForm) {
+
+            contactForm.addEventListener('submit', (e) => {
+
+                e.preventDefault();
+
+                const btn = contactForm.querySelector('button');
+
+                const original = btn.innerHTML;
+
+                btn.innerHTML = '<i class="fas fa-check"></i> 已提交';
+
+                btn.disabled = true;
+
+                contactForm.reset();
+
+                setTimeout(() => {
+
+                    btn.innerHTML = original;
+
+                    btn.disabled = false;
+
+                }, 1800);
+
+            });
+
+        }
+
+        // ===== 发布推荐：本地保存 + 弹窗（不改变现有排版） =====
+        function getLocalDishes() {
+            try {
+                const stored = JSON.parse(localStorage.getItem('qianwei_local_dishes'));
+                if (Array.isArray(stored)) return stored;
+            } catch (e) {
+                // 浏览器禁用本地存储时使用内存兜底
+            }
+            return window.__qianweiMemoryDishes || [];
+        }
+
+        function saveLocalDishes(list) {
+            window.__qianweiMemoryDishes = list;
+            try {
+                localStorage.setItem('qianwei_local_dishes', JSON.stringify(list));
+            } catch (e) {
+                // 忽略存储失败，至少本次会话可见
+            }
+        }
+
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        const publishFab = document.getElementById('publishFab');
+        const publishModal = document.getElementById('publishModal');
+        const publishForm = document.getElementById('publishForm');
+        const publishClose = document.getElementById('publishClose');
+        const publishCancel = document.getElementById('publishCancel');
+        const dishName = document.getElementById('dishName');
+        const dishCity = document.getElementById('dishCity');
+        const dishDesc = document.getElementById('dishDesc');
+        const dishImg = document.getElementById('dishImg');
+        const dishPreview = document.getElementById('dishPreview');
+        const publishError = document.getElementById('publishError');
+
+        let previewData = '';
+
+        function openPublish() {
+            publishModal.classList.add('open');
+            publishModal.setAttribute('aria-hidden', 'false');
+            dishName.focus();
+        }
+
+        function closePublish() {
+            publishModal.classList.remove('open');
+            publishModal.setAttribute('aria-hidden', 'true');
+        }
+
+        publishFab.addEventListener('click', openPublish);
+        publishClose.addEventListener('click', closePublish);
+        publishCancel.addEventListener('click', closePublish);
+
+        publishModal.addEventListener('click', (e) => {
+            if (e.target === publishModal) closePublish();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && publishModal.classList.contains('open')) closePublish();
+        });
+
+        dishImg.addEventListener('change', (event) => {
+            const file = event.target.files[0];
+            previewData = '';
+            dishPreview.hidden = true;
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const max = 600;
+                    const scale = Math.min(1, max / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    previewData = canvas.toDataURL('image/jpeg', 0.8);
+                    dishPreview.src = previewData;
+                    dishPreview.hidden = false;
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        // 删除自己发布的推荐（只对 local- 开头的数据生效）
+        foodIntroContent.addEventListener('click', (event) => {
+            const btn = event.target.closest('.dish-delete');
+            if (!btn) return;
+            event.preventDefault();
+            event.stopPropagation();
+            if (!confirm('确定删除这条推荐吗？')) return;
+            const id = btn.getAttribute('data-id');
+            const list = getLocalDishes().filter(d => d.id !== id);
+            saveLocalDishes(list);
+            const active = document.querySelector('.region.active-region');
+            const cityId = active ? active.getAttribute('data-city') : 'guiyang';
+            renderFoodIntro(cityId);
+        });
+
+        publishForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            publishError.textContent = '';
+
+            const name = dishName.value.trim();
+            const city = dishCity.value;
+            const desc = dishDesc.value.trim();
+
+            if (!name) {
+                publishError.textContent = '请填写菜名';
+                return;
+            }
+            if (!desc) {
+                publishError.textContent = '请填写描述';
+                return;
+            }
+
+            const list = getLocalDishes();
+            list.unshift({
+                id: 'local-' + Date.now(),
+                name: name,
+                city: city,
+                desc: desc,
+                img: previewData || 'placeholder-food.svg',
+                tag: '网友推荐'
+            });
+            saveLocalDishes(list);
+
+            closePublish();
+            publishForm.reset();
+            dishPreview.hidden = true;
+            previewData = '';
+
+            removeActiveHighlight();
+            const region = document.getElementById(city);
+            if (region) region.classList.add('active-region');
+
+            renderFoodIntro(city);
+            document.getElementById('foodIntroArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+
+    </script>
+
+</body>
+
+</html>
